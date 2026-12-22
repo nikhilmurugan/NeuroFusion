@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}NeuroFusion{% endblock %} — Multimodal Deep Learning Research Platform</title>
+  
+  <!-- Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  
+  <!-- Chart.js 4.4 -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- KaTeX for Scientific Math Rendering -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});"></script>
+  
+  <!-- Custom Light-Theme Stylesheet -->
+  <link rel="stylesheet" href="/static/css/dashboard.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Sidebar Navigation -->
+    <aside class="app-sidebar" id="appSidebar">
+      <div class="sidebar-header">
+        <a href="/" class="brand-badge">
+          <div class="brand-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2a9 9 0 0 0-9 9c0 4.1 2.7 7.6 6.5 8.7V22l3-1.5 3 1.5v-2.3c3.8-1.1 6.5-4.6 6.5-8.7a9 9 0 0 0-9-9z"/>
+              <path d="M12 6v6l4 2"/>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <span class="brand-title">NeuroFusion</span>
+            <span class="brand-subtitle">Multimodal DL Framework</span>
+          </div>
+        </a>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section-title">Core Platform</div>
+        <ul class="nav-list">
+          <li>
+            <a href="/" class="nav-link {% if active_page == 'overview' %}active{% endif %}">
+              <i data-lucide="layout-dashboard"></i>
+              <span>Overview</span>
+            </a>
+          </li>
+          <li>
+            <a href="/eeg" class="nav-link {% if active_page == 'eeg' %}active{% endif %}">
+              <i data-lucide="activity"></i>
+              <span>EEG Analysis</span>
+              <span class="nav-badge">720</span>
+            </a>
+          </li>
+          <li>
+            <a href="/mri" class="nav-link {% if active_page == 'mri' %}active{% endif %}">
+              <i data-lucide="image"></i>
+              <span>Brain MRI</span>
+              <span class="nav-badge">800</span>
+            </a>
+          </li>
+        </ul>
+
+        <div class="nav-section-title">Deep Learning Pipeline</div>
+        <ul class="nav-list">
+          <li>
+            <a href="/models" class="nav-link {% if active_page == 'models' %}active{% endif %}">
+              <i data-lucide="cpu"></i>
+              <span>Model Laboratory</span>
+              <span class="nav-badge" style="background-color: #d1fae5; color: #065f46;">M02–M04</span>
+            </a>
+          </li>
+          <li>
+            <a href="/benchmarking" class="nav-link {% if active_page == 'benchmarking' %}active{% endif %}">
+              <i data-lucide="bar-chart-2"></i>
+              <span>Benchmarking &amp; Stats</span>
+              <span class="nav-badge" style="background-color: #ede9fe; color: #6d28d9; border: 1px solid #ddd6fe;">M05 Verified</span>
+            </a>
+          </li>
+          <li>
+            <a href="/research" class="nav-link {% if active_page == 'research' %}active{% endif %}">
+              <i data-lucide="book-open"></i>
+              <span>Research &amp; Docs</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="system-status-indicator">
+          <div class="status-pulse"></div>
+          <div class="status-info">
+            <span class="status-label">Pipeline Online</span>
+            <span class="status-version">Framework Complete • Python 3.8</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="app-main">
+      <!-- Sticky Top Header -->
+      <header class="app-header">
+        <div class="header-left">
+          <button class="menu-toggle" id="menuToggle" aria-label="Toggle Navigation">
+            <i data-lucide="menu"></i>
+          </button>
+          <div class="breadcrumb-trail">
+            <a href="/" class="breadcrumb-root">NeuroFusion</a>
+            <span class="breadcrumb-separator">/</span>
+            <span class="breadcrumb-current">{% block breadcrumb %}Dashboard{% endblock %}</span>
+          </div>
+        </div>
+
+        <div class="header-right">
+          <span class="synthetic-pill" title="Synthetically generated for DL framework testing. Not clinical recordings.">
+            <i data-lucide="alert-triangle" style="width: 14px; height: 14px;"></i>
+            Synthetic Dev Data
+          </span>
+        </div>
+      </header>
+
+      <!-- Page Content -->
+      <div class="content-body">
+        {% block content %}{% endblock %}
+      </div>
+    </main>
+  </div>
+
+  <!-- Global Inspection Modal -->
+  <div class="modal-overlay" id="globalModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <div>
+          <h3 class="modal-title" id="modalTitle">Inspection View</h3>
+          <p id="modalSubtitle" style="font-size: 12px; color: var(--text-muted); margin-top: 2px;"></p>
+        </div>
+        <button class="modal-close" onclick="closeModal()">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+      <div class="modal-body">
+        <img id="modalImg" src="" alt="Detail View">
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom Scripts -->
+  <script src="/static/js/dashboard.js"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

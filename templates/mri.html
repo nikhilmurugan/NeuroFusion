@@ -1,0 +1,269 @@
+{% extends "base.html" %}
+
+{% block title %}Brain MRI Analysis & Deep Learning — NeuroFusion{% endblock %}
+{% block breadcrumb %}Brain MRI Analysis{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div class="page-title-row">
+    <div>
+      <h1 class="page-title">Brain MRI Modality Inspection & Deep Learning Evaluation</h1>
+      <p class="page-description">
+        Spatial morphometry, pixel intensity distributions, and empirical 2D-CNN classification benchmarks across 800 synthetic grayscale brain illustrations.
+      </p>
+    </div>
+    <div style="display: flex; gap: 8px;">
+      <a href="/models" class="btn btn-secondary">
+        <i data-lucide="cpu" style="width: 15px; height: 15px;"></i>
+        2D-CNN Architecture Specs
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- Modality Disclaimer Banner -->
+<div class="notice-banner" style="background-color: var(--mri-light); border-color: var(--mri-border);">
+  <div class="notice-icon" style="color: var(--mri-color);">
+    <i data-lucide="shield-alert" style="width: 20px; height: 20px;"></i>
+  </div>
+  <div class="notice-content" style="color: #5b21b6;">
+    <strong>Synthetic Imagery & Research Disclaimer:</strong> 800 synthetic grayscale images (128 &times; 128 resolution, 8-bit mode <code>'L'</code>). Classes are algorithmically simulated representations of <em>Normal Brain Tissue</em>, <em>Infiltrative Glioma-like Mass</em>, <em>Circumscribed Meningioma-like Border</em>, and <em>Central Pituitary-like Growth</em>. They do not represent real patient MRI scans or validated clinical pathology. Grad-CAM heatmaps illustrate algorithmic model attention rather than clinical tumor boundaries.
+  </div>
+</div>
+
+<!-- Milestone 03: Deep Learning Benchmark KPI Cards -->
+<div class="grid-4" style="margin-bottom: 24px;">
+  <div class="metric-card">
+    <div class="metric-header">
+      <span class="metric-label">Evaluated Model</span>
+      <i data-lucide="cpu" style="width: 18px; height: 18px; color: var(--mri-color);"></i>
+    </div>
+    <div class="metric-value" style="font-size: 20px;">Brain MRI 2D-CNN</div>
+    <div class="metric-subtitle">Custom 4-stage Conv2D Backbone</div>
+  </div>
+
+  <div class="metric-card">
+    <div class="metric-header">
+      <span class="metric-label">Holdout Test Accuracy</span>
+      <i data-lucide="award" style="width: 18px; height: 18px; color: #10b981;"></i>
+    </div>
+    <div class="metric-value" style="color: #059669;">100.0%</div>
+    <div class="metric-subtitle">N=120 Test Samples (Macro F1: 1.000)</div>
+  </div>
+
+  <div class="metric-card">
+    <div class="metric-header">
+      <span class="metric-label">Parameter Count</span>
+      <i data-lucide="layers" style="width: 18px; height: 18px; color: #6366f1;"></i>
+    </div>
+    <div class="metric-value">421,732</div>
+    <div class="metric-subtitle">100% Trainable (1.68 MB Checkpoint)</div>
+  </div>
+
+  <div class="metric-card">
+    <div class="metric-header">
+      <span class="metric-label">Inference Latency</span>
+      <i data-lucide="timer" style="width: 18px; height: 18px; color: #f59e0b;"></i>
+    </div>
+    <div class="metric-value">18.78 ms</div>
+    <div class="metric-subtitle">Per sample on CPU (~53 img/s)</div>
+  </div>
+</div>
+
+<!-- Milestone 03: Deep Learning Training & Evaluation Card -->
+<div class="card" style="margin-bottom: 24px;">
+  <div class="card-header">
+    <div class="card-title-group">
+      <h3 class="card-title">
+        <i data-lucide="activity" style="width: 16px; height: 16px; color: var(--mri-color);"></i>
+        Milestone 03 Deep Learning Benchmark: Brain MRI 2D-CNN
+      </h3>
+      <span class="card-subtitle">Training trajectories, holdout evaluation metrics ($N=120$), and confusion matrix</span>
+    </div>
+    <span class="synthetic-pill" style="background-color: #ecfdf5; color: #065f46; border-color: #a7f3d0;">
+      <i data-lucide="check-circle" style="width: 13px; height: 13px; color: #059669;"></i>
+      Milestone 03 Complete
+    </span>
+  </div>
+  <div class="card-body">
+    <!-- Visual Diagnostics 2x2 Grid -->
+    <div class="grid-2">
+      <!-- 1. Learning Curves -->
+      <div style="background: white; border: 1px solid var(--border-default); border-radius: var(--radius-md); padding: 16px;">
+        <h4 style="font-size: 13.5px; font-weight: 700; margin-bottom: 12px; color: var(--text-primary); display: flex; align-items: center; gap: 6px;">
+          <i data-lucide="trending-up" style="width: 15px; height: 15px; color: var(--primary);"></i>
+          Training & Validation Trajectories (30 Epochs)
+        </h4>
+        <div style="text-align: center; overflow: hidden; border-radius: var(--radius-sm); border: 1px solid var(--border-subtle); cursor: pointer;"
+             onclick="openModal('MRICNN Learning Curves', '/results/mri/mri_cnn_learning_curves.png', 'Cross-Entropy loss and accuracy convergence curves across 30 epochs on CPU')">
+          <img src="/results/mri/mri_cnn_learning_curves.png" alt="MRI CNN Learning Curves" style="width: 100%; height: auto; display: block;">
+        </div>
+        <p style="font-size: 11.5px; color: var(--text-muted); margin-top: 8px;">
+          Best validation loss: <strong>0.00516</strong> at Epoch 29 with 100.0% validation accuracy under AdamW optimization.
+        </p>
+      </div>
+
+      <!-- 2. Confusion Matrix -->
+      <div style="background: white; border: 1px solid var(--border-default); border-radius: var(--radius-md); padding: 16px;">
+        <h4 style="font-size: 13.5px; font-weight: 700; margin-bottom: 12px; color: var(--text-primary); display: flex; align-items: center; gap: 6px;">
+          <i data-lucide="check-square" style="width: 15px; height: 15px; color: #10b981;"></i>
+          Holdout Test Confusion Matrix (N=120)
+        </h4>
+        <div style="text-align: center; overflow: hidden; border-radius: var(--radius-sm); border: 1px solid var(--border-subtle); cursor: pointer;"
+             onclick="openModal('MRICNN Confusion Matrix', '/results/mri/mri_cnn_confusion_matrix.png', 'Confusion matrix on untouched holdout test partition with 30 samples per class')">
+          <img src="/results/mri/mri_cnn_confusion_matrix.png" alt="MRI Confusion Matrix" style="width: 100%; height: auto; display: block;">
+        </div>
+        <p style="font-size: 11.5px; color: var(--text-muted); margin-top: 8px;">
+          Zero off-diagonal classification errors across all 120 holdout test samples (30 normal, 30 glioma, 30 meningioma, 30 pituitary).
+        </p>
+      </div>
+    </div>
+
+    <!-- Per-Class Metrics and Prediction Gallery Grid -->
+    <div class="grid-2" style="margin-top: 16px;">
+      <!-- Per-Class Performance Bar Chart -->
+      <div style="background: white; border: 1px solid var(--border-default); border-radius: var(--radius-md); padding: 16px;">
+        <h4 style="font-size: 13.5px; font-weight: 700; margin-bottom: 12px; color: var(--text-primary); display: flex; align-items: center; gap: 6px;">
+          <i data-lucide="bar-chart-2" style="width: 15px; height: 15px; color: var(--primary);"></i>
+          Per-Class Precision, Recall & F1-Scores
+        </h4>
+        <div style="text-align: center; overflow: hidden; border-radius: var(--radius-sm); border: 1px solid var(--border-subtle); cursor: pointer;"
+             onclick="openModal('Per-Class Evaluation Metrics', '/results/mri/mri_per_class_metrics.png', 'Grouped bar chart showing precision, recall, and F1-score across all 4 classes')">
+          <img src="/results/mri/mri_per_class_metrics.png" alt="Per-Class Metrics" style="width: 100%; height: auto; display: block;">
+        </div>
+        <p style="font-size: 11.5px; color: var(--text-muted); margin-top: 8px;">
+          Balanced 100% metrics across all 4 categories without class bias or majority-class favoritism.
+        </p>
+      </div>
+
+      <!-- Sample Prediction Gallery -->
+      <div style="background: white; border: 1px solid var(--border-default); border-radius: var(--radius-md); padding: 16px;">
+        <h4 style="font-size: 13.5px; font-weight: 700; margin-bottom: 12px; color: var(--text-primary); display: flex; align-items: center; gap: 6px;">
+          <i data-lucide="image" style="width: 15px; height: 15px; color: var(--mri-color);"></i>
+          Sample Holdout Test Predictions Gallery
+        </h4>
+        <div style="text-align: center; overflow: hidden; border-radius: var(--radius-sm); border: 1px solid var(--border-subtle); cursor: pointer;"
+             onclick="openModal('Holdout Predictions Gallery', '/results/mri/mri_prediction_gallery.png', 'Sample predictions showing true label, predicted category, and model softmax confidence')">
+          <img src="/results/mri/mri_prediction_gallery.png" alt="Prediction Gallery" style="width: 100%; height: auto; display: block;">
+        </div>
+        <p style="font-size: 11.5px; color: var(--text-muted); margin-top: 8px;">
+          Sample predictions demonstrating high model confidence (&gt;99%) on holdout test illustrations.
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Grad-CAM Interpretability Section -->
+<div class="card" style="margin-bottom: 24px;">
+  <div class="card-header">
+    <div class="card-title-group">
+      <h3 class="card-title">
+        <i data-lucide="eye" style="width: 16px; height: 16px; color: #6366f1;"></i>
+        Model Interpretability: Grad-CAM Saliency Analysis
+      </h3>
+      <span class="card-subtitle">Gradient-weighted Class Activation Mapping tracing convolutional feature attribution</span>
+    </div>
+    <span class="synthetic-pill" style="background-color: #f5f3ff; color: #6d28d9; border-color: #ddd6fe;">
+      <i data-lucide="sparkles" style="width: 13px; height: 13px;"></i>
+      Convolutional Layer 4 (conv4)
+    </span>
+  </div>
+  <div class="card-body">
+    <p style="font-size: 13px; color: var(--text-secondary); margin-bottom: 16px; line-height: 1.5;">
+      Grad-CAM calculates the gradients of the target class score with respect to the feature map activations in the final convolutional stage (<code>conv4</code>). The resulting heatmaps highlight the localized spatial receptive fields that most strongly influenced the model's prediction:
+    </p>
+    <div style="text-align: center; overflow: hidden; border-radius: var(--radius-md); border: 1px solid var(--border-subtle); cursor: pointer;"
+         onclick="openModal('Grad-CAM Model Interpretability Gallery', '/results/mri/mri_gradcam_gallery.png', '4-Class Grad-CAM explainability comparison showing original image, raw heatmap, and saliency overlay')">
+      <img src="/results/mri/mri_gradcam_gallery.png" alt="Grad-CAM Gallery" style="width: 100%; height: auto; display: block;">
+    </div>
+    <div style="margin-top: 12px; display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--text-muted);">
+      <span>Left: Original Synthetic Image &bull; Center: Conv4 Saliency Heatmap &bull; Right: Blended Saliency Overlay</span>
+      <span style="font-style: italic;">Scientific note: Visualizations trace algorithmic feature saliency on synthetic illustrations; not clinical tumor margins.</span>
+    </div>
+  </div>
+</div>
+
+<!-- Interactive Image Gallery Explorer -->
+<div class="card" style="margin-bottom: 24px;">
+  <div class="card-header">
+    <div class="card-title-group">
+      <h3 class="card-title">
+        <i data-lucide="layout-grid" style="width: 16px; height: 16px; color: var(--mri-color);"></i>
+        Synthetic MRI Image Archive Explorer
+      </h3>
+      <span class="card-subtitle">Click any image thumbnail for high-resolution inspection and real-time pixel histogram metrics</span>
+    </div>
+    <!-- Filter Tabs -->
+    <div class="filter-tabs">
+      <button class="filter-btn mri-filter-btn active" data-class="all">All (800)</button>
+      <button class="filter-btn mri-filter-btn" data-class="normal">Normal (200)</button>
+      <button class="filter-btn mri-filter-btn" data-class="glioma_like">Glioma-like (200)</button>
+      <button class="filter-btn mri-filter-btn" data-class="meningioma_like">Meningioma-like (200)</button>
+      <button class="filter-btn mri-filter-btn" data-class="pituitary_like">Pituitary-like (200)</button>
+    </div>
+  </div>
+  <div class="card-body">
+    <!-- Gallery Grid Loaded via JS -->
+    <div class="mri-grid" id="mriGalleryGrid"></div>
+  </div>
+</div>
+
+<!-- Pixel Intensity & Class Differential Synthesis -->
+<div class="grid-2" style="margin-bottom: 24px;">
+  <!-- Pixel Intensity Distribution -->
+  <div class="plot-card">
+    <div class="plot-img-container" onclick="openModal('Pixel Intensity Distribution Analysis', '/results/mri/03_mri_pixel_distribution.png', 'Kernel Density Estimation and Boxplot across all 4 synthetic categories')">
+      <img src="/results/mri/03_mri_pixel_distribution.png" alt="Pixel Distribution">
+    </div>
+    <div class="plot-info">
+      <h4 class="plot-title">Pixel Intensity Densities & Dynamic Headroom</h4>
+      <p class="plot-desc">
+        KDE distributions and boxplots demonstrating distinct high-intensity skewness for tumor-like lesion structures relative to symmetric background normal brain parenchyma.
+      </p>
+    </div>
+  </div>
+
+  <!-- Class Synthesis Comparison -->
+  <div class="plot-card">
+    <div class="plot-img-container" onclick="openModal('Class Synthesis Comparison (Mean, Std, and Difference)', '/results/mri/05_mri_class_synthesis_comparison.png', 'Class mean images, spatial variance maps, and absolute difference from Normal baseline')">
+      <img src="/results/mri/05_mri_class_synthesis_comparison.png" alt="Class Comparison">
+    </div>
+    <div class="plot-info">
+      <h4 class="plot-title">Differential Spatial Synthesis Topography</h4>
+      <p class="plot-desc">
+        Ensemble mean images, standard deviation maps, and pixel-wise difference maps isolating localized simulated lesion topographies (peripheral, circumscribed, central).
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- Multi-Colormap & Random Grids -->
+<div class="grid-2">
+  <!-- Colormaps Visual Comparison -->
+  <div class="plot-card">
+    <div class="plot-img-container" onclick="openModal('Multi-Palette Grayscale Visualizations', '/results/mri/04_mri_colormaps_comparison.png', 'Comparative radiological palettes (gray, bone, viridis, magma) for boundary inspection')">
+      <img src="/results/mri/04_mri_colormaps_comparison.png" alt="Colormaps Comparison">
+    </div>
+    <div class="plot-info">
+      <h4 class="plot-title">Multi-Palette False-Color Contrast Analysis</h4>
+      <p class="plot-desc">
+        Visual inspection across radiological and perceptual colormaps (<em>Bone, Viridis, Magma, Gray</em>) confirming sharp edge gradients at synthetic lesion boundaries.
+      </p>
+    </div>
+  </div>
+
+  <!-- Representative Random Grid -->
+  <div class="plot-card">
+    <div class="plot-img-container" onclick="openModal('Sample Brain MRI Illustrations Across Classes', '/results/mri/02_mri_random_grid.png', 'Random 4x4 sample grid displaying synthetic variations')">
+      <img src="/results/mri/02_mri_random_grid.png" alt="Random Grid">
+    </div>
+    <div class="plot-info">
+      <h4 class="plot-title">Stratified 4×4 Sample Grid</h4>
+      <p class="plot-desc">
+        Random representative samples across the 4 synthetic classes showing geometric variance, parenchymal textures, and simulated tissue densities.
+      </p>
+    </div>
+  </div>
+</div>
+{% endblock %}

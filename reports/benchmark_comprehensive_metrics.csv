@@ -1,0 +1,9 @@
+model_key,architecture_name,model_type,modality,dataset,test_sample_count,test_loss,accuracy,balanced_accuracy,macro_precision,macro_recall,macro_f1,weighted_f1,roc_auc_macro,pr_auc_macro,accuracy_ci_95_lower,accuracy_ci_95_upper,macro_f1_ci_95_lower,macro_f1_ci_95_upper,trainable_parameters,checkpoint_size_mb,single_sample_latency_ms,batch_throughput_samples_sec,peak_inference_memory_mb
+eeg_1d_cnn,EEG 1D CNN,unimodal_independent,EEG (1D),Independent EEG (720 samples),108,0.000143,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,44611,0.18,1.36,1581.2,0.0
+eeg_cnn_bilstm,EEG CNN-BiLSTM,unimodal_independent,EEG (1D),Independent EEG (720 samples),108,0.000101,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,189828,0.74,6.95,940.7,0.0
+mri_2d_cnn,Brain MRI 2D CNN,unimodal_independent,MRI (2D),Independent MRI (800 images),120,0.001245,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,421732,1.62,16.75,70.6,0.0
+paired_eeg_only,Model A: EEG-Only Paired,paired_baseline,EEG (1D),Paired Synthetic (600 subjects),90,0.070929,0.9889,0.9889,0.9892,0.9889,0.9889,0.9889,1.0,1.0,0.9667,1.0,0.9644,1.0,190212,0.74,2.53,1654.6,0.0
+paired_mri_only,Model B: MRI-Only Paired,paired_baseline,MRI (2D),Paired Synthetic (600 subjects),90,0.002259,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,430051,1.66,16.52,77.2,0.0
+paired_concat,Model C: Early Concat,paired_multimodal,EEG + MRI,Paired Synthetic (600 subjects),90,0.000268,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,636644,2.46,18.28,73.6,0.0
+paired_adaptive_gated,Model D: Adaptive Gated,paired_multimodal,EEG + MRI,Paired Synthetic (600 subjects),90,0.000172,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,653350,2.53,18.47,66.6,0.0
+paired_adaptive_cross,Model E: Adaptive Cross-Modal,paired_multimodal,EEG + MRI,Paired Synthetic (600 subjects),90,0.000255,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,918310,3.55,29.68,64.3,0.0

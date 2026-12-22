@@ -1,0 +1,100 @@
+{
+  "project": "NeuroFusion",
+  "milestone": "Project Initialization & Dataset Validation",
+  "overall_status": "PASSED",
+  "eeg_validation": {
+    "modality": "EEG",
+    "dataset_path": "D:\\NeuroFusion\\EEG",
+    "status": "PASSED",
+    "all_checks_passed": true,
+    "signals_shape": [
+      720,
+      4,
+      512
+    ],
+    "labels_shape": [
+      720
+    ],
+    "signals_dtype": "float32",
+    "labels_dtype": "int64",
+    "nan_count": 0,
+    "inf_count": 0,
+    "label_distribution": {
+      "normal": 240,
+      "seizure_like": 240,
+      "artifact_like": 240
+    },
+    "is_balanced": true,
+    "metadata_rows": 720,
+    "metadata_aligned_with_labels": true,
+    "sampling_rate_hz": 128,
+    "signal_duration_seconds": 4.0,
+    "amplitude_stats_overall": {
+      "min": -6.405044078826904,
+      "max": 6.0924272537231445,
+      "mean": -4.101922968402505e-05,
+      "std": 0.7598217129707336,
+      "p25": -0.45002567768096924,
+      "median": -0.00034354027593508363,
+      "p75": 0.4498138651251793
+    },
+    "amplitude_stats_per_channel": {
+      "channel_1": {
+        "min": -6.405044078826904,
+        "max": 5.578310012817383,
+        "mean": 0.0007295446121133864,
+        "std": 0.8521263003349304
+      },
+      "channel_2": {
+        "min": -4.627783298492432,
+        "max": 4.8804192543029785,
+        "mean": -4.1393843275727704e-05,
+        "std": 0.6569836139678955
+      },
+      "channel_3": {
+        "min": -6.0664262771606445,
+        "max": 6.0924272537231445,
+        "mean": -0.00013467016106005758,
+        "std": 0.8514535427093506
+      },
+      "channel_4": {
+        "min": -4.623708248138428,
+        "max": 4.760073661804199,
+        "mean": -0.0007175574428401887,
+        "std": 0.653142511844635
+      }
+    }
+  },
+  "mri_validation": {
+    "modality": "MRI_like",
+    "dataset_path": "D:\\NeuroFusion\\MRI_like",
+    "status": "PASSED",
+    "all_checks_passed": true,
+    "total_images_on_disk": 800,
+    "metadata_rows": 800,
+    "unique_image_modes": [
+      "L"
+    ],
+    "unique_image_sizes": [
+      [
+        128,
+        128
+      ]
+    ],
+    "pixel_range_overall": {
+      "min": 0,
+      "max": 251
+    },
+    "unreadable_files_count": 0,
+    "unreadable_files": [],
+    "duplicate_filenames_on_disk": [],
+    "missing_files_from_metadata": [],
+    "label_distribution": {
+      "normal": 200,
+      "glioma_like": 200,
+      "meningioma_like": 200,
+      "pituitary_like": 200
+    },
+    "is_balanced": true
+  }
+}

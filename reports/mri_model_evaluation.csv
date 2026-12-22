@@ -1,0 +1,5 @@
+class,precision,recall,f1_score,support
+normal,1.0,1.0,1.0,30
+glioma_like,1.0,1.0,1.0,30
+meningioma_like,1.0,1.0,1.0,30
+pituitary_like,1.0,1.0,1.0,30

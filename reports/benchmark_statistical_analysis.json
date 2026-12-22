@@ -1,0 +1,360 @@
+{
+  "bootstrap_confidence_intervals": {
+    "eeg_1d_cnn": {
+      "n_iterations": 1000,
+      "sample_size": 108,
+      "confidence_level": 0.95,
+      "accuracy": {
+        "mean": 1.0,
+        "std_error": 0.0,
+        "ci_lower": 1.0,
+        "ci_upper": 1.0
+      },
+      "macro_f1": {
+        "mean": 1.0,
+        "std_error": 0.0,
+        "ci_lower": 1.0,
+        "ci_upper": 1.0
+      },
+      "test_loss": {
+        "mean": 0.00014219798590903504,
+        "std_error": 9.719382263013249e-05,
+        "ci_lower": 2.4707427627163666e-05,
+        "ci_upper": 0.0003500360823867839
+      }
+    },
+    "eeg_cnn_bilstm": {
+      "n_iterations": 1000,
+      "sample_size": 108,
+      "confidence_level": 0.95,
+      "accuracy": {
+        "mean": 1.0,
+        "std_error": 0.0,
+        "ci_lower": 1.0,
+        "ci_upper": 1.0
+      },
+      "macro_f1": {
+        "mean": 1.0,
+        "std_error": 0.0,
+        "ci_lower": 1.0,
+        "ci_upper": 1.0
+      },
+      "test_loss": {
+        "mean": 0.00010136780657079794,
+        "std_error": 3.149964168359547e-06,
+        "ci_lower": 9.525357292440512e-05,
+        "ci_upper": 0.00010769852648603841
+      }
+    },
+    "mri_2d_cnn": {
+      "n_iterations": 1000,
+      "sample_size": 120,
+      "confidence_level": 0.95,
+      "accuracy": {
+        "mean": 1.0,
+        "std_error": 0.0,
+        "ci_lower": 1.0,
+        "ci_upper": 1.0
+      },
+      "macro_f1": {
+        "mean": 1.0,
+        "std_error": 0.0,
+        "ci_lower": 1.0,
+        "ci_upper": 1.0
+      },
+      "test_loss": {
+        "mean": 0.0012687456101337865,
+        "std_error": 0.0005974046257712817,
+        "ci_lower": 0.0004240968392100323,
+        "ci_upper": 0.002614232603494587
+      }
+    },
+    "paired_eeg_only": {
+      "n_iterations": 1000,
+      "sample_size": 90,
+      "confidence_level": 0.95,
+      "accuracy": {
+        "mean": 0.9885666666666666,
+        "std_error": 0.010790382675522228,
+        "ci_lower": 0.9666666666666667,
+        "ci_upper": 1.0
+      },
+      "macro_f1": {
+        "mean": 0.9883721275838308,
+        "std_error": 0.010988755763304192,
+        "ci_lower": 0.9643720140800794,
+        "ci_upper": 1.0
+      },
+      "test_loss": {
+        "mean": 0.07296769012954352,
+        "std_error": 0.068262437511055,
+        "ci_lower": 0.0006185873324526861,
+        "ci_upper": 0.21152237192748646
+      }
+    },
+    "paired_mri_only": {
+      "n_iterations": 1000,
+      "sample_size": 90,
+      "confidence_level": 0.95,
+      "accuracy": {
+        "mean": 1.0,
+        "std_error": 0.0,
+        "ci_lower": 1.0,
+        "ci_upper": 1.0
+      },
+      "macro_f1": {
+        "mean": 1.0,
+        "std_error": 0.0,
+        "ci_lower": 1.0,
+        "ci_upper": 1.0
+      },
+      "test_loss": {
+        "mean": 0.002259402867896845,
+        "std_error": 2.213518781010701e-05,
+        "ci_lower": 0.0022147138920586766,
+        "ci_upper": 0.0023050730401559523
+      }
+    },
+    "paired_concat": {
+      "n_iterations": 1000,
+      "sample_size": 90,
+      "confidence_level": 0.95,
+      "accuracy": {
+        "mean": 1.0,
+        "std_error": 0.0,
+        "ci_lower": 1.0,
+        "ci_upper": 1.0
+      },
+      "macro_f1": {
+        "mean": 1.0,
+        "std_error": 0.0,
+        "ci_lower": 1.0,
+        "ci_upper": 1.0
+      },
+      "test_loss": {
+        "mean": 0.0002674203906101563,
+        "std_error": 6.136198979432334e-06,
+        "ci_lower": 0.0002561847393654817,
+        "ci_upper": 0.00027989546517750974
+      }
+    },
+    "paired_adaptive_gated": {
+      "n_iterations": 1000,
+      "sample_size": 90,
+      "confidence_level": 0.95,
+      "accuracy": {
+        "mean": 1.0,
+        "std_error": 0.0,
+        "ci_lower": 1.0,
+        "ci_upper": 1.0
+      },
+      "macro_f1": {
+        "mean": 1.0,
+        "std_error": 0.0,
+        "ci_lower": 1.0,
+        "ci_upper": 1.0
+      },
+      "test_loss": {
+        "mean": 0.00017218014527429153,
+        "std_error": 2.1869110518952687e-06,
+        "ci_lower": 0.00016758621371183025,
+        "ci_upper": 0.0001762951998494423
+      }
+    },
+    "paired_adaptive_cross": {
+      "n_iterations": 1000,
+      "sample_size": 90,
+      "confidence_level": 0.95,
+      "accuracy": {
+        "mean": 1.0,
+        "std_error": 0.0,
+        "ci_lower": 1.0,
+        "ci_upper": 1.0
+      },
+      "macro_f1": {
+        "mean": 1.0,
+        "std_error": 0.0,
+        "ci_lower": 1.0,
+        "ci_upper": 1.0
+      },
+      "test_loss": {
+        "mean": 0.000254818956110911,
+        "std_error": 8.719208209243868e-06,
+        "ci_lower": 0.00023612126936010705,
+        "ci_upper": 0.00027049711132147225
+      }
+    }
+  },
+  "paired_mcnemar_tests": [
+    {
+      "model_a": "EEG 1D CNN",
+      "model_b": "EEG CNN-BiLSTM",
+      "contingency_table": {
+        "both_incorrect_n00": 0,
+        "a_wrong_b_correct_n01": 0,
+        "a_correct_b_wrong_n10": 0,
+        "both_correct_n11": 108
+      },
+      "discordant_pairs": 0,
+      "statistic": 0.0,
+      "p_value": 1.0,
+      "significant_alpha_0_05": false,
+      "cohens_g": 0.0,
+      "odds_ratio": 1.0,
+      "test_method": "exact_identical"
+    },
+    {
+      "model_a": "Model A: EEG-Only Paired",
+      "model_b": "Model B: MRI-Only Paired",
+      "contingency_table": {
+        "both_incorrect_n00": 0,
+        "a_wrong_b_correct_n01": 1,
+        "a_correct_b_wrong_n10": 0,
+        "both_correct_n11": 89
+      },
+      "discordant_pairs": 1,
+      "statistic": 1.0,
+      "p_value": 1.0,
+      "significant_alpha_0_05": false,
+      "cohens_g": 0.5,
+      "odds_ratio": 3.0,
+      "test_method": "exact_binomial"
+    },
+    {
+      "model_a": "Model A: EEG-Only Paired",
+      "model_b": "Model C: Early Concat",
+      "contingency_table": {
+        "both_incorrect_n00": 0,
+        "a_wrong_b_correct_n01": 1,
+        "a_correct_b_wrong_n10": 0,
+        "both_correct_n11": 89
+      },
+      "discordant_pairs": 1,
+      "statistic": 1.0,
+      "p_value": 1.0,
+      "significant_alpha_0_05": false,
+      "cohens_g": 0.5,
+      "odds_ratio": 3.0,
+      "test_method": "exact_binomial"
+    },
+    {
+      "model_a": "Model A: EEG-Only Paired",
+      "model_b": "Model D: Adaptive Gated",
+      "contingency_table": {
+        "both_incorrect_n00": 0,
+        "a_wrong_b_correct_n01": 1,
+        "a_correct_b_wrong_n10": 0,
+        "both_correct_n11": 89
+      },
+      "discordant_pairs": 1,
+      "statistic": 1.0,
+      "p_value": 1.0,
+      "significant_alpha_0_05": false,
+      "cohens_g": 0.5,
+      "odds_ratio": 3.0,
+      "test_method": "exact_binomial"
+    },
+    {
+      "model_a": "Model A: EEG-Only Paired",
+      "model_b": "Model E: Adaptive Cross-Modal",
+      "contingency_table": {
+        "both_incorrect_n00": 0,
+        "a_wrong_b_correct_n01": 1,
+        "a_correct_b_wrong_n10": 0,
+        "both_correct_n11": 89
+      },
+      "discordant_pairs": 1,
+      "statistic": 1.0,
+      "p_value": 1.0,
+      "significant_alpha_0_05": false,
+      "cohens_g": 0.5,
+      "odds_ratio": 3.0,
+      "test_method": "exact_binomial"
+    },
+    {
+      "model_a": "Model B: MRI-Only Paired",
+      "model_b": "Model C: Early Concat",
+      "contingency_table": {
+        "both_incorrect_n00": 0,
+        "a_wrong_b_correct_n01": 0,
+        "a_correct_b_wrong_n10": 0,
+        "both_correct_n11": 90
+      },
+      "discordant_pairs": 0,
+      "statistic": 0.0,
+      "p_value": 1.0,
+      "significant_alpha_0_05": false,
+      "cohens_g": 0.0,
+      "odds_ratio": 1.0,
+      "test_method": "exact_identical"
+    },
+    {
+      "model_a": "Model B: MRI-Only Paired",
+      "model_b": "Model E: Adaptive Cross-Modal",
+      "contingency_table": {
+        "both_incorrect_n00": 0,
+        "a_wrong_b_correct_n01": 0,
+        "a_correct_b_wrong_n10": 0,
+        "both_correct_n11": 90
+      },
+      "discordant_pairs": 0,
+      "statistic": 0.0,
+      "p_value": 1.0,
+      "significant_alpha_0_05": false,
+      "cohens_g": 0.0,
+      "odds_ratio": 1.0,
+      "test_method": "exact_identical"
+    },
+    {
+      "model_a": "Model C: Early Concat",
+      "model_b": "Model D: Adaptive Gated",
+      "contingency_table": {
+        "both_incorrect_n00": 0,
+        "a_wrong_b_correct_n01": 0,
+        "a_correct_b_wrong_n10": 0,
+        "both_correct_n11": 90
+      },
+      "discordant_pairs": 0,
+      "statistic": 0.0,
+      "p_value": 1.0,
+      "significant_alpha_0_05": false,
+      "cohens_g": 0.0,
+      "odds_ratio": 1.0,
+      "test_method": "exact_identical"
+    },
+    {
+      "model_a": "Model C: Early Concat",
+      "model_b": "Model E: Adaptive Cross-Modal",
+      "contingency_table": {
+        "both_incorrect_n00": 0,
+        "a_wrong_b_correct_n01": 0,
+        "a_correct_b_wrong_n10": 0,
+        "both_correct_n11": 90
+      },
+      "discordant_pairs": 0,
+      "statistic": 0.0,
+      "p_value": 1.0,
+      "significant_alpha_0_05": false,
+      "cohens_g": 0.0,
+      "odds_ratio": 1.0,
+      "test_method": "exact_identical"
+    },
+    {
+      "model_a": "Model D: Adaptive Gated",
+      "model_b": "Model E: Adaptive Cross-Modal",
+      "contingency_table": {
+        "both_incorrect_n00": 0,
+        "a_wrong_b_correct_n01": 0,
+        "a_correct_b_wrong_n10": 0,
+        "both_correct_n11": 90
+      },
+      "discordant_pairs": 0,
+      "statistic": 0.0,
+      "p_value": 1.0,
+      "significant_alpha_0_05": false,
+      "cohens_g": 0.0,
+      "odds_ratio": 1.0,
+      "test_method": "exact_identical"
+    }
+  ]
+}

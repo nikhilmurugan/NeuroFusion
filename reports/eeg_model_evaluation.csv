@@ -1,0 +1,3 @@
+model_key,architecture,accuracy,macro_precision,macro_recall,macro_f1,weighted_f1,parameters_count,training_time_sec,inference_latency_ms
+eeg_cnn,EEG 1D-CNN,1.0,1.0,1.0,1.0,1.0,44611,32.15,0.886
+eeg_cnn_bilstm,EEG CNN-BiLSTM,1.0,1.0,1.0,1.0,1.0,189828,24.21,0.641

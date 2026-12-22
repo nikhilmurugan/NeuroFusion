@@ -1,0 +1,122 @@
+{
+  "eeg_1d_cnn": {
+    "name": "EEG 1D CNN",
+    "modality": "EEG (1D)",
+    "total_parameters": 44611,
+    "trainable_parameters": 44611,
+    "checkpoint_size_bytes": 188950,
+    "checkpoint_size_mb": 0.18,
+    "single_sample_latency_ms": {
+      "mean": 1.36,
+      "std": 1.02,
+      "p95": 3.99
+    },
+    "batch_throughput_samples_per_sec": 1581.2,
+    "peak_inference_memory_mb": 0.0
+  },
+  "eeg_cnn_bilstm": {
+    "name": "EEG CNN-BiLSTM",
+    "modality": "EEG (1D)",
+    "total_parameters": 189828,
+    "trainable_parameters": 189828,
+    "checkpoint_size_bytes": 772874,
+    "checkpoint_size_mb": 0.74,
+    "single_sample_latency_ms": {
+      "mean": 6.95,
+      "std": 12.02,
+      "p95": 10.35
+    },
+    "batch_throughput_samples_per_sec": 940.7,
+    "peak_inference_memory_mb": 0.0
+  },
+  "mri_2d_cnn": {
+    "name": "Brain MRI 2D CNN",
+    "modality": "MRI (2D)",
+    "total_parameters": 421732,
+    "trainable_parameters": 421732,
+    "checkpoint_size_bytes": 1699554,
+    "checkpoint_size_mb": 1.62,
+    "single_sample_latency_ms": {
+      "mean": 16.75,
+      "std": 2.35,
+      "p95": 19.75
+    },
+    "batch_throughput_samples_per_sec": 70.6,
+    "peak_inference_memory_mb": 0.0
+  },
+  "paired_eeg_only": {
+    "name": "Model A: EEG-Only Paired",
+    "modality": "EEG (1D)",
+    "total_parameters": 190212,
+    "trainable_parameters": 190212,
+    "checkpoint_size_bytes": 777754,
+    "checkpoint_size_mb": 0.74,
+    "single_sample_latency_ms": {
+      "mean": 2.53,
+      "std": 1.17,
+      "p95": 5.18
+    },
+    "batch_throughput_samples_per_sec": 1654.6,
+    "peak_inference_memory_mb": 0.0
+  },
+  "paired_mri_only": {
+    "name": "Model B: MRI-Only Paired",
+    "modality": "MRI (2D)",
+    "total_parameters": 430051,
+    "trainable_parameters": 430051,
+    "checkpoint_size_bytes": 1740028,
+    "checkpoint_size_mb": 1.66,
+    "single_sample_latency_ms": {
+      "mean": 16.52,
+      "std": 3.28,
+      "p95": 24.01
+    },
+    "batch_throughput_samples_per_sec": 77.2,
+    "peak_inference_memory_mb": 0.0
+  },
+  "paired_concat": {
+    "name": "Model C: Early Concat",
+    "modality": "EEG + MRI",
+    "total_parameters": 636644,
+    "trainable_parameters": 636644,
+    "checkpoint_size_bytes": 2579066,
+    "checkpoint_size_mb": 2.46,
+    "single_sample_latency_ms": {
+      "mean": 18.28,
+      "std": 2.99,
+      "p95": 23.06
+    },
+    "batch_throughput_samples_per_sec": 73.6,
+    "peak_inference_memory_mb": 0.0
+  },
+  "paired_adaptive_gated": {
+    "name": "Model D: Adaptive Gated",
+    "modality": "EEG + MRI",
+    "total_parameters": 653350,
+    "trainable_parameters": 653350,
+    "checkpoint_size_bytes": 2648818,
+    "checkpoint_size_mb": 2.53,
+    "single_sample_latency_ms": {
+      "mean": 18.47,
+      "std": 2.29,
+      "p95": 22.34
+    },
+    "batch_throughput_samples_per_sec": 66.6,
+    "peak_inference_memory_mb": 0.0
+  },
+  "paired_adaptive_cross": {
+    "name": "Model E: Adaptive Cross-Modal",
+    "modality": "EEG + MRI",
+    "total_parameters": 918310,
+    "trainable_parameters": 918310,
+    "checkpoint_size_bytes": 3717491,
+    "checkpoint_size_mb": 3.55,
+    "single_sample_latency_ms": {
+      "mean": 29.68,
+      "std": 21.91,
+      "p95": 50.37
+    },
+    "batch_throughput_samples_per_sec": 64.3,
+    "peak_inference_memory_mb": 0.0
+  }
+}

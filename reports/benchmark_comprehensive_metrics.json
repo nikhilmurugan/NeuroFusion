@@ -1,0 +1,571 @@
+{
+  "eeg_1d_cnn": {
+    "model_key": "eeg_1d_cnn",
+    "architecture_name": "EEG 1D CNN",
+    "model_type": "unimodal_independent",
+    "modality": "EEG (1D)",
+    "dataset": "Independent EEG (720 samples)",
+    "test_sample_count": 108,
+    "test_loss": 0.000143,
+    "accuracy": 1.0,
+    "balanced_accuracy": 1.0,
+    "macro_precision": 1.0,
+    "macro_recall": 1.0,
+    "macro_f1": 1.0,
+    "weighted_f1": 1.0,
+    "roc_auc_macro": 1.0,
+    "pr_auc_macro": 1.0,
+    "accuracy_ci_95_lower": 1.0,
+    "accuracy_ci_95_upper": 1.0,
+    "macro_f1_ci_95_lower": 1.0,
+    "macro_f1_ci_95_upper": 1.0,
+    "trainable_parameters": 44611,
+    "checkpoint_size_mb": 0.18,
+    "single_sample_latency_ms": 1.36,
+    "batch_throughput_samples_sec": 1581.2,
+    "peak_inference_memory_mb": 0.0,
+    "per_class": {
+      "normal": {
+        "class_index": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "support": 36,
+        "average_precision": 0.9999999999999999
+      },
+      "seizure_like": {
+        "class_index": 1,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "support": 36,
+        "average_precision": 1.0
+      },
+      "artifact_like": {
+        "class_index": 2,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "support": 36,
+        "average_precision": 1.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        36,
+        0,
+        0
+      ],
+      [
+        0,
+        36,
+        0
+      ],
+      [
+        0,
+        0,
+        36
+      ]
+    ]
+  },
+  "eeg_cnn_bilstm": {
+    "model_key": "eeg_cnn_bilstm",
+    "architecture_name": "EEG CNN-BiLSTM",
+    "model_type": "unimodal_independent",
+    "modality": "EEG (1D)",
+    "dataset": "Independent EEG (720 samples)",
+    "test_sample_count": 108,
+    "test_loss": 0.000101,
+    "accuracy": 1.0,
+    "balanced_accuracy": 1.0,
+    "macro_precision": 1.0,
+    "macro_recall": 1.0,
+    "macro_f1": 1.0,
+    "weighted_f1": 1.0,
+    "roc_auc_macro": 1.0,
+    "pr_auc_macro": 1.0,
+    "accuracy_ci_95_lower": 1.0,
+    "accuracy_ci_95_upper": 1.0,
+    "macro_f1_ci_95_lower": 1.0,
+    "macro_f1_ci_95_upper": 1.0,
+    "trainable_parameters": 189828,
+    "checkpoint_size_mb": 0.74,
+    "single_sample_latency_ms": 6.95,
+    "batch_throughput_samples_sec": 940.7,
+    "peak_inference_memory_mb": 0.0,
+    "per_class": {
+      "normal": {
+        "class_index": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "support": 36,
+        "average_precision": 1.0
+      },
+      "seizure_like": {
+        "class_index": 1,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "support": 36,
+        "average_precision": 1.0
+      },
+      "artifact_like": {
+        "class_index": 2,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "support": 36,
+        "average_precision": 1.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        36,
+        0,
+        0
+      ],
+      [
+        0,
+        36,
+        0
+      ],
+      [
+        0,
+        0,
+        36
+      ]
+    ]
+  },
+  "mri_2d_cnn": {
+    "model_key": "mri_2d_cnn",
+    "architecture_name": "Brain MRI 2D CNN",
+    "model_type": "unimodal_independent",
+    "modality": "MRI (2D)",
+    "dataset": "Independent MRI (800 images)",
+    "test_sample_count": 120,
+    "test_loss": 0.001245,
+    "accuracy": 1.0,
+    "balanced_accuracy": 1.0,
+    "macro_precision": 1.0,
+    "macro_recall": 1.0,
+    "macro_f1": 1.0,
+    "weighted_f1": 1.0,
+    "roc_auc_macro": 1.0,
+    "pr_auc_macro": 1.0,
+    "accuracy_ci_95_lower": 1.0,
+    "accuracy_ci_95_upper": 1.0,
+    "macro_f1_ci_95_lower": 1.0,
+    "macro_f1_ci_95_upper": 1.0,
+    "trainable_parameters": 421732,
+    "checkpoint_size_mb": 1.62,
+    "single_sample_latency_ms": 16.75,
+    "batch_throughput_samples_sec": 70.6,
+    "peak_inference_memory_mb": 0.0,
+    "per_class": {
+      "normal": {
+        "class_index": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "support": 30,
+        "average_precision": 0.9999999999999999
+      },
+      "glioma_like": {
+        "class_index": 1,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "support": 30,
+        "average_precision": 1.0
+      },
+      "meningioma_like": {
+        "class_index": 2,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "support": 30,
+        "average_precision": 0.9999999999999999
+      },
+      "pituitary_like": {
+        "class_index": 3,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "support": 30,
+        "average_precision": 0.9999999999999999
+      }
+    },
+    "confusion_matrix": [
+      [
+        30,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        30,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        30,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        30
+      ]
+    ]
+  },
+  "paired_eeg_only": {
+    "model_key": "paired_eeg_only",
+    "architecture_name": "Model A: EEG-Only Paired",
+    "model_type": "paired_baseline",
+    "modality": "EEG (1D)",
+    "dataset": "Paired Synthetic (600 subjects)",
+    "test_sample_count": 90,
+    "test_loss": 0.070929,
+    "accuracy": 0.9889,
+    "balanced_accuracy": 0.9889,
+    "macro_precision": 0.9892,
+    "macro_recall": 0.9889,
+    "macro_f1": 0.9889,
+    "weighted_f1": 0.9889,
+    "roc_auc_macro": 1.0,
+    "pr_auc_macro": 1.0,
+    "accuracy_ci_95_lower": 0.9667,
+    "accuracy_ci_95_upper": 1.0,
+    "macro_f1_ci_95_lower": 0.9644,
+    "macro_f1_ci_95_upper": 1.0,
+    "trainable_parameters": 190212,
+    "checkpoint_size_mb": 0.74,
+    "single_sample_latency_ms": 2.53,
+    "batch_throughput_samples_sec": 1654.6,
+    "peak_inference_memory_mb": 0.0,
+    "per_class": {
+      "baseline_pattern": {
+        "class_index": 0,
+        "precision": 1.0,
+        "recall": 0.9666666666666667,
+        "f1_score": 0.983050847457627,
+        "support": 30,
+        "average_precision": 0.9999999999999999
+      },
+      "simulated_pattern_A": {
+        "class_index": 1,
+        "precision": 0.967741935483871,
+        "recall": 1.0,
+        "f1_score": 0.9836065573770492,
+        "support": 30,
+        "average_precision": 0.9999999999999999
+      },
+      "simulated_pattern_B": {
+        "class_index": 2,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "support": 30,
+        "average_precision": 1.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        29,
+        1,
+        0
+      ],
+      [
+        0,
+        30,
+        0
+      ],
+      [
+        0,
+        0,
+        30
+      ]
+    ]
+  },
+  "paired_mri_only": {
+    "model_key": "paired_mri_only",
+    "architecture_name": "Model B: MRI-Only Paired",
+    "model_type": "paired_baseline",
+    "modality": "MRI (2D)",
+    "dataset": "Paired Synthetic (600 subjects)",
+    "test_sample_count": 90,
+    "test_loss": 0.002259,
+    "accuracy": 1.0,
+    "balanced_accuracy": 1.0,
+    "macro_precision": 1.0,
+    "macro_recall": 1.0,
+    "macro_f1": 1.0,
+    "weighted_f1": 1.0,
+    "roc_auc_macro": 1.0,
+    "pr_auc_macro": 1.0,
+    "accuracy_ci_95_lower": 1.0,
+    "accuracy_ci_95_upper": 1.0,
+    "macro_f1_ci_95_lower": 1.0,
+    "macro_f1_ci_95_upper": 1.0,
+    "trainable_parameters": 430051,
+    "checkpoint_size_mb": 1.66,
+    "single_sample_latency_ms": 16.52,
+    "batch_throughput_samples_sec": 77.2,
+    "peak_inference_memory_mb": 0.0,
+    "per_class": {
+      "baseline_pattern": {
+        "class_index": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "support": 30,
+        "average_precision": 0.9999999999999999
+      },
+      "simulated_pattern_A": {
+        "class_index": 1,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "support": 30,
+        "average_precision": 0.9999999999999999
+      },
+      "simulated_pattern_B": {
+        "class_index": 2,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "support": 30,
+        "average_precision": 0.9999999999999999
+      }
+    },
+    "confusion_matrix": [
+      [
+        30,
+        0,
+        0
+      ],
+      [
+        0,
+        30,
+        0
+      ],
+      [
+        0,
+        0,
+        30
+      ]
+    ]
+  },
+  "paired_concat": {
+    "model_key": "paired_concat",
+    "architecture_name": "Model C: Early Concat",
+    "model_type": "paired_multimodal",
+    "modality": "EEG + MRI",
+    "dataset": "Paired Synthetic (600 subjects)",
+    "test_sample_count": 90,
+    "test_loss": 0.000268,
+    "accuracy": 1.0,
+    "balanced_accuracy": 1.0,
+    "macro_precision": 1.0,
+    "macro_recall": 1.0,
+    "macro_f1": 1.0,
+    "weighted_f1": 1.0,
+    "roc_auc_macro": 1.0,
+    "pr_auc_macro": 1.0,
+    "accuracy_ci_95_lower": 1.0,
+    "accuracy_ci_95_upper": 1.0,
+    "macro_f1_ci_95_lower": 1.0,
+    "macro_f1_ci_95_upper": 1.0,
+    "trainable_parameters": 636644,
+    "checkpoint_size_mb": 2.46,
+    "single_sample_latency_ms": 18.28,
+    "batch_throughput_samples_sec": 73.6,
+    "peak_inference_memory_mb": 0.0,
+    "per_class": {
+      "baseline_pattern": {
+        "class_index": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "support": 30,
+        "average_precision": 0.9999999999999999
+      },
+      "simulated_pattern_A": {
+        "class_index": 1,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "support": 30,
+        "average_precision": 1.0
+      },
+      "simulated_pattern_B": {
+        "class_index": 2,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "support": 30,
+        "average_precision": 0.9999999999999999
+      }
+    },
+    "confusion_matrix": [
+      [
+        30,
+        0,
+        0
+      ],
+      [
+        0,
+        30,
+        0
+      ],
+      [
+        0,
+        0,
+        30
+      ]
+    ]
+  },
+  "paired_adaptive_gated": {
+    "model_key": "paired_adaptive_gated",
+    "architecture_name": "Model D: Adaptive Gated",
+    "model_type": "paired_multimodal",
+    "modality": "EEG + MRI",
+    "dataset": "Paired Synthetic (600 subjects)",
+    "test_sample_count": 90,
+    "test_loss": 0.000172,
+    "accuracy": 1.0,
+    "balanced_accuracy": 1.0,
+    "macro_precision": 1.0,
+    "macro_recall": 1.0,
+    "macro_f1": 1.0,
+    "weighted_f1": 1.0,
+    "roc_auc_macro": 1.0,
+    "pr_auc_macro": 1.0,
+    "accuracy_ci_95_lower": 1.0,
+    "accuracy_ci_95_upper": 1.0,
+    "macro_f1_ci_95_lower": 1.0,
+    "macro_f1_ci_95_upper": 1.0,
+    "trainable_parameters": 653350,
+    "checkpoint_size_mb": 2.53,
+    "single_sample_latency_ms": 18.47,
+    "batch_throughput_samples_sec": 66.6,
+    "peak_inference_memory_mb": 0.0,
+    "per_class": {
+      "baseline_pattern": {
+        "class_index": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "support": 30,
+        "average_precision": 1.0
+      },
+      "simulated_pattern_A": {
+        "class_index": 1,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "support": 30,
+        "average_precision": 1.0
+      },
+      "simulated_pattern_B": {
+        "class_index": 2,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "support": 30,
+        "average_precision": 0.9999999999999999
+      }
+    },
+    "confusion_matrix": [
+      [
+        30,
+        0,
+        0
+      ],
+      [
+        0,
+        30,
+        0
+      ],
+      [
+        0,
+        0,
+        30
+      ]
+    ]
+  },
+  "paired_adaptive_cross": {
+    "model_key": "paired_adaptive_cross",
+    "architecture_name": "Model E: Adaptive Cross-Modal",
+    "model_type": "paired_multimodal",
+    "modality": "EEG + MRI",
+    "dataset": "Paired Synthetic (600 subjects)",
+    "test_sample_count": 90,
+    "test_loss": 0.000255,
+    "accuracy": 1.0,
+    "balanced_accuracy": 1.0,
+    "macro_precision": 1.0,
+    "macro_recall": 1.0,
+    "macro_f1": 1.0,
+    "weighted_f1": 1.0,
+    "roc_auc_macro": 1.0,
+    "pr_auc_macro": 1.0,
+    "accuracy_ci_95_lower": 1.0,
+    "accuracy_ci_95_upper": 1.0,
+    "macro_f1_ci_95_lower": 1.0,
+    "macro_f1_ci_95_upper": 1.0,
+    "trainable_parameters": 918310,
+    "checkpoint_size_mb": 3.55,
+    "single_sample_latency_ms": 29.68,
+    "batch_throughput_samples_sec": 64.3,
+    "peak_inference_memory_mb": 0.0,
+    "per_class": {
+      "baseline_pattern": {
+        "class_index": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "support": 30,
+        "average_precision": 1.0
+      },
+      "simulated_pattern_A": {
+        "class_index": 1,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "support": 30,
+        "average_precision": 1.0
+      },
+      "simulated_pattern_B": {
+        "class_index": 2,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "support": 30,
+        "average_precision": 1.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        30,
+        0,
+        0
+      ],
+      [
+        0,
+        30,
+        0
+      ],
+      [
+        0,
+        0,
+        30
+      ]
+    ]
+  }
+}

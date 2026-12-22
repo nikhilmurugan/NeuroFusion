@@ -1,0 +1,32 @@
+# NeuroFusion: A Multimodal Deep Learning Framework for EEG Signal Analysis and Brain MRI Classification Using Adaptive Feature Fusion
+# Production & Research Dependencies
+
+# Core Deep Learning & Tensor Operations
+torch>=2.0.0
+
+# Scientific Computing & Data Manipulation
+numpy>=1.24.0,<2.0.0
+pandas>=2.0.0
+scipy>=1.10.0
+scikit-learn>=1.3.0
+
+# Image Processing & Computer Vision
+opencv-python>=4.8.0
+pillow>=10.0.0
+
+# Visualization & Plotting
+matplotlib>=3.7.0
+seaborn>=0.13.0
+
+# Progress Tracking & Utilities
+tqdm>=4.66.0
+pyyaml>=6.0
+
+# Interactive Notebook Environment & Execution
+notebook>=6.5.7,<7.0.0
+ipykernel>=6.25.0
+nbformat>=5.9.0
+nbconvert>=7.10.0
+
+# Web Application & Research Dashboard
+flask>=3.0.0

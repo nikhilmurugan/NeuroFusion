@@ -1,0 +1,116 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# C extensions
+*.so
+
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# PyInstaller
+*.manifest
+*.spec
+
+# Installer logs
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Unit test / coverage reports
+htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.py,cover
+.hypothesis/
+.pytest_cache/
+cover/
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/*
+
+# Environments & Secrets
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# IDE configurations
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Operating System Files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Temporary files and logs
+*.log
+tmp/
+temp/
+*.tmp
+
+# Model Checkpoints (Allowlist verified project checkpoints)
+*.pt
+*.pth
+*.onnx
+*.bin
+!models/checkpoints/*.pt
+
+
+# Additional security
+.env.*
+!.env.example
+*.pem
+*.key
+credentials.json
+secrets.json
+
+# AI development tools
+.antigravity/
+.cursor/
+.gemini/
+.claude/
+
+# Development caches
+.mypy_cache/
+.ruff_cache/
+.pytype/
+
+# Temporary training artifacts
+runs/
+wandb/
+lightning_logs/
+*.ckpt
+
+# Preserve required model checkpoints
+!models/checkpoints/*.pt

@@ -1,0 +1,51 @@
+{
+  "overall": {
+    "mean_eeg_weight": 0.6209159404039383,
+    "std_eeg_weight": 0.1311388259203353,
+    "min_eeg_weight": 0.42880839109420776,
+    "max_eeg_weight": 0.725210964679718,
+    "mean_mri_weight": 0.37908405595355565,
+    "std_mri_weight": 0.13113882226963944,
+    "min_mri_weight": 0.2747890055179596,
+    "max_mri_weight": 0.5711916089057922
+  },
+  "per_class": {
+    "baseline_pattern": {
+      "mean_eeg_weight": 0.7177804787953694,
+      "std_eeg_weight": 0.002457782546953139,
+      "mean_mri_weight": 0.2822195142507553,
+      "std_mri_weight": 0.0024577756506868735,
+      "sample_count": 30
+    },
+    "simulated_pattern_A": {
+      "mean_eeg_weight": 0.709402330716451,
+      "std_eeg_weight": 0.0030669281456369886,
+      "mean_mri_weight": 0.29059767425060273,
+      "std_mri_weight": 0.00306693061223907,
+      "sample_count": 30
+    },
+    "simulated_pattern_B": {
+      "mean_eeg_weight": 0.4355650116999944,
+      "std_eeg_weight": 0.003030083869387823,
+      "mean_mri_weight": 0.5644349793593089,
+      "std_mri_weight": 0.003030082628444667,
+      "sample_count": 30
+    }
+  },
+  "stress_weight_shifts": {
+    "clean_eeg_weight": 0.6209159404039383,
+    "clean_mri_weight": 0.37908405595355565,
+    "eeg_corrupted_eeg_weight": 0.5821840047836304,
+    "eeg_corrupted_mri_weight": 0.41781599554750654,
+    "mri_corrupted_eeg_weight": 0.6272849129305945,
+    "mri_corrupted_mri_weight": 0.3727150923675961
+  },
+  "confidence_correlation": {
+    "corr_eeg_weight_entropy": 0.9974005597585335,
+    "p_value_eeg_entropy": 2.5395127490429674e-102,
+    "corr_mri_weight_entropy": -0.9974005575241991,
+    "p_value_mri_entropy": 2.539608675644747e-102,
+    "mean_prediction_entropy": 0.002516845890527798,
+    "mean_max_probability": 0.9997455027368334
+  }
+}

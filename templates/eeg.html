@@ -1,0 +1,268 @@
+{% extends "base.html" %}
+
+{% block title %}EEG Analysis — NeuroFusion{% endblock %}
+{% block breadcrumb %}EEG Signal Analysis{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div class="page-title-row">
+    <div>
+      <h1 class="page-title">EEG Signal Exploration & Frequency Profiling</h1>
+      <p class="page-description">
+        Comprehensive time-series and spectral characterization across 4 simulated EEG channels and 3 distinct cognitive/pathological classes.
+      </p>
+    </div>
+    <div style="display: flex; gap: 8px;">
+      <button class="btn btn-secondary" onclick="window.print()">
+        <i data-lucide="printer" style="width: 15px; height: 15px;"></i>
+        Export Report
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Modality Banner -->
+<div class="notice-banner" style="background-color: var(--eeg-light); border-color: var(--eeg-border);">
+  <div class="notice-icon" style="color: var(--eeg-color);">
+    <i data-lucide="info" style="width: 20px; height: 20px;"></i>
+  </div>
+  <div class="notice-content" style="color: #0369a1;">
+    <strong>Synthetic Modality Notice:</strong> 720 trials across 4 channels (Lead 1 to Lead 4) sampled at 128 Hz for 4.0 seconds (<em>N</em> = 512 points). Classes include <em>Normal Baseline</em>, <em>Seizure-like Rhythmic Spikes</em>, and <em>High-Variance Artifacts</em>.
+  </div>
+</div>
+
+<!-- Interactive Time-Series Waveform Viewer -->
+<div class="card">
+  <div class="card-header">
+    <div class="card-title-group">
+      <h3 class="card-title">
+        <i data-lucide="activity" style="width: 16px; height: 16px; color: var(--eeg-color);"></i>
+        Interactive 4-Channel Waveform Explorer
+      </h3>
+      <span class="card-subtitle">Real-time rendered physiological time-series at 128 Hz resolution</span>
+    </div>
+    <div style="display: flex; align-items: center; gap: 14px;">
+      <!-- Class Badge Indicator -->
+      <span id="currentSampleBadge" class="metric-pill green">Sample #0 • Class: NORMAL</span>
+
+      <!-- Sample Picker Dropdown -->
+      <div style="display: flex; align-items: center; gap: 6px;">
+        <label for="eegSampleSelect" style="font-size: 12px; font-weight: 600; color: var(--text-muted);">Trial:</label>
+        <select id="eegSampleSelect" style="padding: 5px 10px; border-radius: var(--radius-sm); border: 1px solid var(--border-default); font-size: 12px; background: white;">
+          <optgroup label="Normal Trials">
+            <option value="0" selected>Sample #0 (Normal)</option>
+            <option value="12">Sample #12 (Normal)</option>
+            <option value="50">Sample #50 (Normal)</option>
+            <option value="120">Sample #120 (Normal)</option>
+          </optgroup>
+          <optgroup label="Seizure-like Trials">
+            <option value="240">Sample #240 (Seizure)</option>
+            <option value="280">Sample #280 (Seizure)</option>
+            <option value="350">Sample #350 (Seizure)</option>
+            <option value="420">Sample #420 (Seizure)</option>
+          </optgroup>
+          <optgroup label="Artifact-like Trials">
+            <option value="480">Sample #480 (Artifact)</option>
+            <option value="520">Sample #520 (Artifact)</option>
+            <option value="600">Sample #600 (Artifact)</option>
+            <option value="710">Sample #710 (Artifact)</option>
+          </optgroup>
+        </select>
+      </div>
+    </div>
+  </div>
+  <div class="card-body">
+    <!-- Channel Toggles -->
+    <div style="display: flex; gap: 18px; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--border-subtle); font-size: 13px;">
+      <span style="font-weight: 600; color: var(--text-muted);">Display Channels:</span>
+      <label style="display: flex; align-items: center; gap: 6px; cursor: pointer;">
+        <input type="checkbox" id="chToggle1" class="eeg-channel-toggle" data-channel="0" checked>
+        <span style="color: #0284c7; font-weight: 500;">Channel 1</span>
+      </label>
+      <label style="display: flex; align-items: center; gap: 6px; cursor: pointer;">
+        <input type="checkbox" id="chToggle2" class="eeg-channel-toggle" data-channel="1" checked>
+        <span style="color: #f97316; font-weight: 500;">Channel 2</span>
+      </label>
+      <label style="display: flex; align-items: center; gap: 6px; cursor: pointer;">
+        <input type="checkbox" id="chToggle3" class="eeg-channel-toggle" data-channel="2" checked>
+        <span style="color: #10b981; font-weight: 500;">Channel 3</span>
+      </label>
+      <label style="display: flex; align-items: center; gap: 6px; cursor: pointer;">
+        <input type="checkbox" id="chToggle4" class="eeg-channel-toggle" data-channel="3" checked>
+        <span style="color: #ef4444; font-weight: 500;">Channel 4</span>
+      </label>
+    </div>
+
+    <!-- Chart Canvas -->
+    <div class="chart-container" style="height: 320px;">
+      <canvas id="interactiveEEGCanvas"></canvas>
+    </div>
+
+    <!-- Real-time Model Prediction Panel -->
+    <div style="margin-top: 18px; border-top: 1px solid var(--border-subtle); background: #f8fafc; border-radius: var(--radius-sm); padding: 14px 16px;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <i data-lucide="cpu" style="width: 16px; height: 16px; color: var(--primary);"></i>
+          <span style="font-weight: 700; font-size: 13px; color: var(--text-primary);">Live PyTorch Neural Inference (best_eeg_cnn_bilstm.pt)</span>
+        </div>
+        <div id="eegPredLatency" style="font-size: 11.5px; font-family: var(--font-mono); color: var(--text-muted);">
+          Latency: -- ms
+        </div>
+      </div>
+      <div class="grid-3" style="gap: 12px; margin-bottom: 10px;">
+        <div style="background: white; border: 1px solid var(--border-default); border-radius: var(--radius-sm); padding: 10px 12px;">
+          <div style="font-size: 11px; color: var(--text-muted); font-weight: 600;">Ground Truth Label</div>
+          <div id="eegTrueLabel" style="font-size: 14px; font-weight: 700; color: var(--text-primary); margin-top: 2px;">Loading...</div>
+        </div>
+        <div style="background: white; border: 1px solid var(--border-default); border-radius: var(--radius-sm); padding: 10px 12px;">
+          <div style="font-size: 11px; color: var(--text-muted); font-weight: 600;">Predicted Class</div>
+          <div id="eegPredLabel" style="font-size: 14px; font-weight: 700; color: #0284c7; margin-top: 2px;">Computing...</div>
+        </div>
+        <div style="background: white; border: 1px solid var(--border-default); border-radius: var(--radius-sm); padding: 10px 12px;">
+          <div style="font-size: 11px; color: var(--text-muted); font-weight: 600;">Prediction Confidence</div>
+          <div id="eegPredConfidence" style="font-size: 14px; font-weight: 700; color: #059669; margin-top: 2px;">--%</div>
+        </div>
+      </div>
+      <div id="eegProbBars" style="display: flex; gap: 10px; font-size: 11.5px; font-family: var(--font-mono); color: var(--text-secondary);">
+        <!-- Injected via JavaScript -->
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Statistical Summary Table -->
+<div class="card">
+  <div class="card-header">
+    <div class="card-title-group">
+      <h3 class="card-title">
+        <i data-lucide="bar-chart-2" style="width: 16px; height: 16px; color: var(--primary);"></i>
+        EEG Channel Statistical Distribution
+      </h3>
+      <span class="card-subtitle">Empirical moments across 720 samples × 512 discrete temporal steps</span>
+    </div>
+  </div>
+  <div class="card-body" style="padding: 0;">
+    <div class="data-table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Channel Lead</th>
+            <th>Min (Norm)</th>
+            <th>Max (Norm)</th>
+            <th>Mean (μ)</th>
+            <th>Std Dev (σ)</th>
+            <th>25th %</th>
+            <th>Median</th>
+            <th>75th %</th>
+            <th>Dynamic Range (a.u.)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Lead 1 (Frontal Sim)</strong></td>
+            <td><code>-6.405</code></td>
+            <td><code>+5.578</code></td>
+            <td>+0.0007</td>
+            <td>0.8521</td>
+            <td>-0.512</td>
+            <td>-0.0004</td>
+            <td>+0.511</td>
+            <td>11.983 (a.u.)</td>
+          </tr>
+          <tr>
+            <td><strong>Lead 2 (Central Sim)</strong></td>
+            <td><code>-4.628</code></td>
+            <td><code>+4.880</code></td>
+            <td>-0.0003</td>
+            <td>0.7019</td>
+            <td>-0.421</td>
+            <td>-0.0002</td>
+            <td>+0.422</td>
+            <td>9.508 (a.u.)</td>
+          </tr>
+          <tr>
+            <td><strong>Lead 3 (Parietal Sim)</strong></td>
+            <td><code>-5.011</code></td>
+            <td><code>+5.114</code></td>
+            <td>+0.0001</td>
+            <td>0.7284</td>
+            <td>-0.435</td>
+            <td>+0.0001</td>
+            <td>+0.437</td>
+            <td>10.125 (a.u.)</td>
+          </tr>
+          <tr>
+            <td><strong>Lead 4 (Occipital Sim)</strong></td>
+            <td><code>-5.892</code></td>
+            <td><code>+6.092</code></td>
+            <td>-0.0006</td>
+            <td>0.7568</td>
+            <td>-0.432</td>
+            <td>-0.0005</td>
+            <td>+0.430</td>
+            <td>11.984 (a.u.)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- Frequency Domain & Spectral Analysis Section -->
+<div class="grid-2">
+  <!-- FFT Magnitude Spectrum Card -->
+  <div class="plot-card">
+    <div class="plot-img-container" onclick="openModal('FFT Magnitude Spectrum (0–64 Hz)', '/results/eeg/04_eeg_fft_spectrum.png', 'Fast Fourier Transform across all 4 channels and 3 simulated classes')">
+      <img src="/results/eeg/04_eeg_fft_spectrum.png" alt="FFT Spectrum">
+    </div>
+    <div class="plot-info">
+      <h4 class="plot-title">Frequency-Domain FFT Spectrum</h4>
+      <p class="plot-desc">
+        Discrete Fourier Transform magnitude spectrum demonstrating sharp rhythmic peaks in seizure discharges versus flat broadband artifact noise (Nyquist rate: 64 Hz).
+      </p>
+    </div>
+  </div>
+
+  <!-- Power Spectral Density (PSD) Card -->
+  <div class="plot-card">
+    <div class="plot-img-container" onclick="openModal('Power Spectral Density (Welch Method)', '/results/eeg/05_eeg_psd_welch.png', 'Estimated power in dB/Hz across channels for Normal, Seizure, and Artifact classes')">
+      <img src="/results/eeg/05_eeg_psd_welch.png" alt="Power Spectral Density">
+    </div>
+    <div class="plot-info">
+      <h4 class="plot-title">Power Spectral Density (Welch's Method)</h4>
+      <p class="plot-desc">
+        Log-scale spectral power density (dB/Hz) across channels, highlighting up to +15 dB power elevation in rhythmic seizure epochs relative to baseline oscillations.
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- Class Comparison & Channel Correlation -->
+<div class="grid-2">
+  <!-- Class Waveform Comparison -->
+  <div class="plot-card">
+    <div class="plot-img-container" onclick="openModal('Class Waveform Comparison (Channel 1 Dynamics)', '/results/eeg/06_eeg_class_comparison.png', 'Sample traces and ensemble mean ± 1σ confidence ribbons')">
+      <img src="/results/eeg/06_eeg_class_comparison.png" alt="Class Comparison">
+    </div>
+    <div class="plot-info">
+      <h4 class="plot-title">Ensemble Waveform Morphologies</h4>
+      <p class="plot-desc">
+        Direct comparative overlay of individual trials and ensemble mean waveforms ($\pm 1\sigma$ confidence bands) illustrating distinct class behaviors.
+      </p>
+    </div>
+  </div>
+
+  <!-- Channel Correlation Matrix -->
+  <div class="plot-card">
+    <div class="plot-img-container" onclick="openModal('Inter-Channel Pearson Correlation Matrix', '/results/eeg/07_eeg_channel_correlation.png', 'Pairwise cross-channel correlation overall and broken down per class')">
+      <img src="/results/eeg/07_eeg_channel_correlation.png" alt="Channel Correlation">
+    </div>
+    <div class="plot-info">
+      <h4 class="plot-title">Spatial Inter-Channel Pearson Correlation</h4>
+      <p class="plot-desc">
+        Heatmap matrices demonstrating spatial coherence across the 4 simulated electrode placements, supporting spatial convolutional kernel extraction.
+      </p>
+    </div>
+  </div>
+</div>
+{% endblock %}

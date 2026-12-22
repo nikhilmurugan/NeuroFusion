@@ -1,0 +1,20 @@
+{
+  "status": "PASS",
+  "total_subjects": 600,
+  "unique_subjects": 600,
+  "eeg_shape": [
+    600,
+    4,
+    512
+  ],
+  "eeg_numerical_valid": true,
+  "labels_match_metadata": true,
+  "class_distribution": {
+    "baseline_pattern": 200,
+    "simulated_pattern_A": 200,
+    "simulated_pattern_B": 200
+  },
+  "mri_images_verified": 600,
+  "corrupted_images": 0,
+  "multimodal_pairing_valid": true
+}

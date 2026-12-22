@@ -1,0 +1,327 @@
+{
+  "eeg_only": {
+    "model_key": "eeg_only",
+    "model_name": "Model A: EEG-Only Classifier",
+    "parameters": 190212,
+    "checkpoint_file": "best_fusion_eeg_only.pt",
+    "best_epoch": 25,
+    "best_val_loss": 0.0006376266220791473,
+    "test_loss": 0.07092899695724353,
+    "test_accuracy": 0.9888888888888889,
+    "macro_precision": 0.989247311827957,
+    "macro_recall": 0.9888888888888889,
+    "macro_f1": 0.9888858016115587,
+    "per_class_metrics": {
+      "baseline_pattern": {
+        "precision": 1.0,
+        "recall": 0.9666666666666667,
+        "f1_score": 0.983050847457627,
+        "support": 30
+      },
+      "simulated_pattern_A": {
+        "precision": 0.967741935483871,
+        "recall": 1.0,
+        "f1_score": 0.9836065573770492,
+        "support": 30
+      },
+      "simulated_pattern_B": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "support": 30
+      }
+    },
+    "confusion_matrix": [
+      [
+        29,
+        1,
+        0
+      ],
+      [
+        0,
+        30,
+        0
+      ],
+      [
+        0,
+        0,
+        30
+      ]
+    ],
+    "inference_latency_ms": 3.4828722222222157,
+    "mean_weights_by_class": {
+      "baseline_pattern": {
+        "mean_w_eeg": 0.5,
+        "mean_w_mri": 0.5
+      },
+      "simulated_pattern_A": {
+        "mean_w_eeg": 0.5,
+        "mean_w_mri": 0.5
+      },
+      "simulated_pattern_B": {
+        "mean_w_eeg": 0.5,
+        "mean_w_mri": 0.5
+      }
+    }
+  },
+  "mri_only": {
+    "model_key": "mri_only",
+    "model_name": "Model B: MRI-Only Classifier",
+    "parameters": 430051,
+    "checkpoint_file": "best_fusion_mri_only.pt",
+    "best_epoch": 24,
+    "best_val_loss": 0.0022619069502171543,
+    "test_loss": 0.0022592810655219686,
+    "test_accuracy": 1.0,
+    "macro_precision": 1.0,
+    "macro_recall": 1.0,
+    "macro_f1": 1.0,
+    "per_class_metrics": {
+      "baseline_pattern": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "support": 30
+      },
+      "simulated_pattern_A": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "support": 30
+      },
+      "simulated_pattern_B": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "support": 30
+      }
+    },
+    "confusion_matrix": [
+      [
+        30,
+        0,
+        0
+      ],
+      [
+        0,
+        30,
+        0
+      ],
+      [
+        0,
+        0,
+        30
+      ]
+    ],
+    "inference_latency_ms": 27.75463222222222,
+    "mean_weights_by_class": {
+      "baseline_pattern": {
+        "mean_w_eeg": 0.5,
+        "mean_w_mri": 0.5
+      },
+      "simulated_pattern_A": {
+        "mean_w_eeg": 0.5,
+        "mean_w_mri": 0.5
+      },
+      "simulated_pattern_B": {
+        "mean_w_eeg": 0.5,
+        "mean_w_mri": 0.5
+      }
+    }
+  },
+  "concat": {
+    "model_key": "concat",
+    "model_name": "Model C: Early Concatenation Baseline",
+    "parameters": 636644,
+    "checkpoint_file": "best_fusion_concat.pt",
+    "best_epoch": 25,
+    "best_val_loss": 0.00026100626241208776,
+    "test_loss": 0.0002675448699543873,
+    "test_accuracy": 1.0,
+    "macro_precision": 1.0,
+    "macro_recall": 1.0,
+    "macro_f1": 1.0,
+    "per_class_metrics": {
+      "baseline_pattern": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "support": 30
+      },
+      "simulated_pattern_A": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "support": 30
+      },
+      "simulated_pattern_B": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "support": 30
+      }
+    },
+    "confusion_matrix": [
+      [
+        30,
+        0,
+        0
+      ],
+      [
+        0,
+        30,
+        0
+      ],
+      [
+        0,
+        0,
+        30
+      ]
+    ],
+    "inference_latency_ms": 32.842068888888875,
+    "mean_weights_by_class": {
+      "baseline_pattern": {
+        "mean_w_eeg": 0.5,
+        "mean_w_mri": 0.5
+      },
+      "simulated_pattern_A": {
+        "mean_w_eeg": 0.5,
+        "mean_w_mri": 0.5
+      },
+      "simulated_pattern_B": {
+        "mean_w_eeg": 0.5,
+        "mean_w_mri": 0.5
+      }
+    }
+  },
+  "adaptive_gated": {
+    "model_key": "adaptive_gated",
+    "model_name": "Model D: Adaptive Gated Fusion (No Cross)",
+    "parameters": 653350,
+    "checkpoint_file": "best_fusion_adaptive_gated.pt",
+    "best_epoch": 25,
+    "best_val_loss": 0.00017135770564588408,
+    "test_loss": 0.00017216156637813482,
+    "test_accuracy": 1.0,
+    "macro_precision": 1.0,
+    "macro_recall": 1.0,
+    "macro_f1": 1.0,
+    "per_class_metrics": {
+      "baseline_pattern": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "support": 30
+      },
+      "simulated_pattern_A": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "support": 30
+      },
+      "simulated_pattern_B": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "support": 30
+      }
+    },
+    "confusion_matrix": [
+      [
+        30,
+        0,
+        0
+      ],
+      [
+        0,
+        30,
+        0
+      ],
+      [
+        0,
+        0,
+        30
+      ]
+    ],
+    "inference_latency_ms": 32.08518666666668,
+    "mean_weights_by_class": {
+      "baseline_pattern": {
+        "mean_w_eeg": 0.8337051033973694,
+        "mean_w_mri": 0.16629489709933598
+      },
+      "simulated_pattern_A": {
+        "mean_w_eeg": 0.8888983289400737,
+        "mean_w_mri": 0.1111016700665156
+      },
+      "simulated_pattern_B": {
+        "mean_w_eeg": 0.4819405754407247,
+        "mean_w_mri": 0.5180594185988109
+      }
+    }
+  },
+  "adaptive_cross": {
+    "model_key": "adaptive_cross",
+    "model_name": "Model E: Full Adaptive Cross-Modal Fusion",
+    "parameters": 918310,
+    "checkpoint_file": "best_fusion_adaptive_cross.pt",
+    "best_epoch": 25,
+    "best_val_loss": 0.0002544385413380547,
+    "test_loss": 0.00025454057451699755,
+    "test_accuracy": 1.0,
+    "macro_precision": 1.0,
+    "macro_recall": 1.0,
+    "macro_f1": 1.0,
+    "per_class_metrics": {
+      "baseline_pattern": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "support": 30
+      },
+      "simulated_pattern_A": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "support": 30
+      },
+      "simulated_pattern_B": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "support": 30
+      }
+    },
+    "confusion_matrix": [
+      [
+        30,
+        0,
+        0
+      ],
+      [
+        0,
+        30,
+        0
+      ],
+      [
+        0,
+        0,
+        30
+      ]
+    ],
+    "inference_latency_ms": 29.442214444444463,
+    "mean_weights_by_class": {
+      "baseline_pattern": {
+        "mean_w_eeg": 0.7177804787953694,
+        "mean_w_mri": 0.2822195142507553
+      },
+      "simulated_pattern_A": {
+        "mean_w_eeg": 0.709402330716451,
+        "mean_w_mri": 0.29059767425060273
+      },
+      "simulated_pattern_B": {
+        "mean_w_eeg": 0.4355650116999944,
+        "mean_w_mri": 0.5644349793593089
+      }
+    }
+  }
+}

@@ -1,0 +1,138 @@
+{
+  "eeg_perturbations": {
+    "eeg_1d_cnn": {
+      "noise": {
+        "sigma_0.05": 1.0,
+        "sigma_0.10": 1.0,
+        "sigma_0.20": 1.0,
+        "sigma_0.50": 0.9351851851851852
+      },
+      "scaling": {
+        "scale_0.5": 0.4166666666666667,
+        "scale_0.8": 0.9722222222222222,
+        "scale_1.2": 0.9629629629629629,
+        "scale_1.5": 0.6944444444444444
+      },
+      "channel_dropout": {
+        "drop_1_channels": 0.9629629629629629,
+        "drop_2_channels": 0.7037037037037037
+      }
+    },
+    "eeg_cnn_bilstm": {
+      "noise": {
+        "sigma_0.05": 1.0,
+        "sigma_0.10": 1.0,
+        "sigma_0.20": 1.0,
+        "sigma_0.50": 0.6759259259259259
+      },
+      "scaling": {
+        "scale_0.5": 0.37037037037037035,
+        "scale_0.8": 0.8796296296296297,
+        "scale_1.2": 1.0,
+        "scale_1.5": 0.6759259259259259
+      },
+      "channel_dropout": {
+        "drop_1_channels": 0.9166666666666666,
+        "drop_2_channels": 0.5740740740740741
+      }
+    }
+  },
+  "mri_perturbations": {
+    "mri_2d_cnn": {
+      "noise": {
+        "sigma_0.02": 1.0,
+        "sigma_0.05": 1.0,
+        "sigma_0.10": 1.0,
+        "sigma_0.20": 0.4583333333333333
+      },
+      "brightness": {
+        "delta_-0.20": 1.0,
+        "delta_-0.10": 1.0,
+        "delta_+0.10": 1.0,
+        "delta_+0.20": 1.0
+      },
+      "contrast": {
+        "gamma_0.5": 0.7416666666666667,
+        "gamma_0.8": 0.9833333333333333,
+        "gamma_1.2": 1.0,
+        "gamma_1.5": 0.7166666666666667
+      }
+    }
+  },
+  "fusion_degradations": {
+    "paired_concat": {
+      "eeg_noise_only": {
+        "eeg_sigma_0.05": 1.0,
+        "eeg_sigma_0.10": 1.0,
+        "eeg_sigma_0.20": 1.0,
+        "eeg_sigma_0.50": 1.0
+      },
+      "mri_noise_only": {
+        "mri_sigma_0.02": 1.0,
+        "mri_sigma_0.05": 1.0,
+        "mri_sigma_0.10": 1.0,
+        "mri_sigma_0.20": 1.0
+      },
+      "both_noise": {
+        "mild": 1.0,
+        "moderate": 1.0,
+        "severe": 1.0
+      }
+    },
+    "paired_adaptive_gated": {
+      "eeg_noise_only": {
+        "eeg_sigma_0.05": 1.0,
+        "eeg_sigma_0.10": 1.0,
+        "eeg_sigma_0.20": 1.0,
+        "eeg_sigma_0.50": 1.0
+      },
+      "mri_noise_only": {
+        "mri_sigma_0.02": 1.0,
+        "mri_sigma_0.05": 1.0,
+        "mri_sigma_0.10": 1.0,
+        "mri_sigma_0.20": 1.0
+      },
+      "both_noise": {
+        "mild": 1.0,
+        "moderate": 1.0,
+        "severe": 1.0
+      }
+    },
+    "paired_adaptive_cross": {
+      "eeg_noise_only": {
+        "eeg_sigma_0.05": 1.0,
+        "eeg_sigma_0.10": 1.0,
+        "eeg_sigma_0.20": 1.0,
+        "eeg_sigma_0.50": 0.9333333333333333
+      },
+      "mri_noise_only": {
+        "mri_sigma_0.02": 1.0,
+        "mri_sigma_0.05": 1.0,
+        "mri_sigma_0.10": 1.0,
+        "mri_sigma_0.20": 1.0
+      },
+      "both_noise": {
+        "mild": 1.0,
+        "moderate": 1.0,
+        "severe": 0.9888888888888889
+      }
+    }
+  },
+  "missing_modality_stress": {
+    "paired_concat": {
+      "missing_eeg_only": 0.3333333333333333,
+      "missing_mri_only": 0.6666666666666666,
+      "both_modalities_missing": 0.3333333333333333
+    },
+    "paired_adaptive_gated": {
+      "missing_eeg_only": 0.3333333333333333,
+      "missing_mri_only": 1.0,
+      "both_modalities_missing": 0.3333333333333333
+    },
+    "paired_adaptive_cross": {
+      "missing_eeg_only": 0.3333333333333333,
+      "missing_mri_only": 1.0,
+      "both_modalities_missing": 0.3333333333333333
+    }
+  }
+}

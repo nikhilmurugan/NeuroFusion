@@ -1,0 +1,246 @@
+{% extends "base.html" %}
+
+{% block title %}Research & Documentation — NeuroFusion{% endblock %}
+{% block breadcrumb %}Research & Documentation{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div class="page-title-row">
+    <div>
+      <h1 class="page-title">Research Documentation & Theoretical Foundations</h1>
+      <p class="page-description">
+        Comprehensive research overview, mathematical formulation, dataset engineering specs, and limitations for the NeuroFusion deep learning framework.
+      </p>
+    </div>
+    <div>
+      <button class="btn btn-secondary" onclick="window.print()">
+        <i data-lucide="printer" style="width: 15px; height: 15px;"></i>
+        Print Research Dossier
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Project Title Banner -->
+<div class="card" style="border-left: 4px solid var(--primary);">
+  <div class="card-body">
+    <div style="font-size: 11px; font-weight: 700; color: var(--primary); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 4px;">
+      Deep Learning Research Framework
+    </div>
+    <h2 style="font-size: 19px; font-weight: 700; color: var(--text-primary); margin-bottom: 8px;">
+      NeuroFusion: A Multimodal Deep Learning Framework for EEG Signal Analysis and Brain MRI Classification Using Adaptive Feature Fusion
+    </h2>
+    <p style="font-size: 13.5px; color: var(--text-secondary); line-height: 1.5;">
+      An end-to-end framework investigating the synergistic integration of high temporal-resolution electrophysiological signals (EEG) and high spatial-resolution structural neuroimaging (Brain MRI) through deep learning representation learning and dynamic cross-attention gating.
+    </p>
+  </div>
+</div>
+
+<!-- Project Objectives & Methodology -->
+<div class="grid-2">
+  <div class="card">
+    <div class="card-header">
+      <h3 class="card-title">
+        <i data-lucide="target" style="width: 16px; height: 16px; color: var(--primary);"></i>
+        Primary Project Objectives
+      </h3>
+    </div>
+    <div class="card-body" style="font-size: 13.5px; color: var(--text-secondary); line-height: 1.6;">
+      <ul style="padding-left: 20px; display: flex; flex-direction: column; gap: 10px;">
+        <li>
+          <strong>Branch 1 — Temporal EEG Representation:</strong> Construct specialized 1D convolutional and recurrent (BiLSTM) architectures capable of isolating localized spike-wave discharges and frequency-domain characteristics from 4-channel electrophysiological time-series.
+        </li>
+        <li>
+          <strong>Branch 2 — Spatial MRI Representation:</strong> Develop a 2D deep convolutional neural network (CNN) with residual bottleneck connections to accurately detect structural lesion boundaries and density deviations.
+        </li>
+        <li>
+          <strong>Shared Adaptive Feature Fusion:</strong> Formulate an adaptive cross-attention mechanism that dynamically weighs modality-specific feature embeddings according to predictive confidence and cross-modal mutual information.
+        </li>
+        <li>
+          <strong>Ablation Benchmarking:</strong> Quantify empirical performance gains realized by multimodal fusion against isolated unimodal classification baselines.
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <h3 class="card-title">
+        <i data-lucide="calculator" style="width: 16px; height: 16px; color: var(--primary);"></i>
+        Mathematical Formulation
+      </h3>
+    </div>
+    <div class="card-body" style="font-size: 13px; color: var(--text-secondary); line-height: 1.6;">
+      <p style="margin-bottom: 12px;">
+        Let <strong>X<sub>EEG</sub> &isin; &#8477;<sup>B &times; 4 &times; 512</sup></strong> represent an EEG batch and <strong>X<sub>MRI</sub> &isin; &#8477;<sup>B &times; 1 &times; 128 &times; 128</sup></strong> represent a batch of Brain MRI illustrations:
+      </p>
+      <div style="background: #f8fafc; border: 1px solid var(--border-default); border-radius: var(--radius-sm); padding: 12px 16px; font-family: var(--font-mono); font-size: 12px; margin-bottom: 12px; line-height: 1.7;">
+        h_eeg = &psi;_eeg(X_eeg) &isin; &#8477;<sup>B &times; d</sup><br>
+        h_mri = &psi;_mri(X_mri) &isin; &#8477;<sup>B &times; d</sup><br>
+        &alpha; = &sigma;(W_g &bull; [h_eeg; h_mri] + b_g)<br>
+        z_fused = &alpha; &odot; h_eeg + (1 - &alpha;) &odot; h_mri<br>
+        y_pred = Softmax(W_c &bull; z_fused + b_c)
+      </div>
+      <p>
+        The dynamic gating coefficient <strong>&alpha; &isin; [0, 1]</strong> modulates the relative reliance on temporal electrophysiological features versus structural neuroimaging features on a per-sample basis.
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- Dataset Specifications & Academic Limitations -->
+<div class="grid-2">
+  <div class="card">
+    <div class="card-header">
+      <h3 class="card-title">
+        <i data-lucide="database" style="width: 16px; height: 16px; color: var(--primary);"></i>
+        Synthetic Dataset Specifications
+      </h3>
+    </div>
+    <div class="card-body" style="font-size: 13px; color: var(--text-secondary);">
+      <table class="data-table">
+        <tbody>
+          <tr>
+            <td><strong>Modality A (EEG)</strong></td>
+            <td>720 trials &bull; 4 channels &bull; 512 points @ 128 Hz (4.0s)</td>
+          </tr>
+          <tr>
+            <td><strong>EEG Targets</strong></td>
+            <td>Normal (240), Seizure-like (240), Artifact-like (240)</td>
+          </tr>
+          <tr>
+            <td><strong>Modality B (MRI)</strong></td>
+            <td>800 synthetic illustrations &bull; 128 × 128 grayscale ('L')</td>
+          </tr>
+          <tr>
+            <td><strong>MRI Targets</strong></td>
+            <td>Normal (200), Glioma (200), Meningioma (200), Pituitary (200)</td>
+          </tr>
+          <tr>
+            <td><strong>Data Quality</strong></td>
+            <td>Zero NaNs, zero Infs, zero corruptions, 100% balanced</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <h3 class="card-title">
+        <i data-lucide="alert-octagon" style="width: 16px; height: 16px; color: #dc2626;"></i>
+        Scientific Scope & Limitations
+      </h3>
+    </div>
+    <div class="card-body" style="font-size: 13px; color: var(--text-secondary); line-height: 1.6;">
+      <ul style="padding-left: 18px; display: flex; flex-direction: column; gap: 8px;">
+        <li>
+          <strong>Non-Clinical Nature:</strong> Both datasets are algorithmically synthesized for software architecture verification, gradient propagation experiments, and fusion layer testing.
+        </li>
+        <li>
+          <strong>Unpaired Modalities:</strong> The EEG signals and MRI images are independently generated and are not paired at an individual patient level.
+        </li>
+        <li>
+          <strong>Evaluation Boundaries:</strong> Modality-specific branches are initially validated in isolation. Multimodal fusion testing is conducted on controlled synthetic pairings clearly designated as experimental prototypes.
+        </li>
+        <li>
+          <strong>No Medical Claims:</strong> Predictive performance metrics obtained during this research must not be cited as real-world clinical diagnostic efficacy.
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- Project Milestone Roadmap -->
+<div class="card">
+  <div class="card-header">
+    <h3 class="card-title">
+      <i data-lucide="milestone" style="width: 16px; height: 16px; color: var(--primary);"></i>
+      Project Engineering Roadmap
+    </h3>
+  </div>
+  <div class="card-body">
+    <div style="display: flex; flex-direction: column; gap: 16px;">
+      <!-- Milestone 1 -->
+      <div style="display: flex; gap: 14px; align-items: flex-start;">
+        <div style="width: 28px; height: 28px; border-radius: 50%; background: var(--success-light); color: var(--success); display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-weight: bold; font-size: 12px;">
+          ✓
+        </div>
+        <div style="flex: 1;">
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <strong style="font-size: 14px; color: var(--text-primary);">Milestone 01: Project Initialization & Exploratory Data Analysis</strong>
+            <span class="metric-pill green">Completed</span>
+          </div>
+          <p style="font-size: 12.5px; color: var(--text-muted); margin-top: 2px;">
+            Dataset integrity validation suite, executed Jupyter notebooks (EEG & MRI), and premium light-theme scientific dashboard.
+          </p>
+        </div>
+      </div>
+
+      <!-- Milestone 2 -->
+      <div style="display: flex; gap: 14px; align-items: flex-start;">
+        <div style="width: 28px; height: 28px; border-radius: 50%; background: var(--success-light); color: var(--success); display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-weight: bold; font-size: 12px;">
+          ✓
+        </div>
+        <div style="flex: 1;">
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <strong style="font-size: 14px; color: var(--text-primary);">Milestone 02: Unimodal EEG Classification Backbone</strong>
+            <span class="metric-pill green">Completed</span>
+          </div>
+          <p style="font-size: 12.5px; color: var(--text-muted); margin-top: 2px;">
+            PyTorch Dataset loaders, 1D-CNN temporal feature extractor (44.6k params), CNN-BiLSTM recurrent network (189.8k params), leak-free stratified cross-validation, and holdout confusion matrices.
+          </p>
+        </div>
+      </div>
+
+      <!-- Milestone 3 -->
+      <div style="display: flex; gap: 14px; align-items: flex-start;">
+        <div style="width: 28px; height: 28px; border-radius: 50%; background: var(--success-light); color: var(--success); display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-weight: bold; font-size: 12px;">
+          ✓
+        </div>
+        <div style="flex: 1;">
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <strong style="font-size: 14px; color: var(--text-primary);">Milestone 03: Unimodal Brain MRI Classification Backbone</strong>
+            <span class="metric-pill green">Completed</span>
+          </div>
+          <p style="font-size: 12.5px; color: var(--text-muted); margin-top: 2px;">
+            Custom 4-stage 2D-CNN (421.7k params) for 128×128 grayscale imagery, training-only spatial augmentations, Grad-CAM visual interpretability (conv4), and holdout evaluation.
+          </p>
+        </div>
+      </div>
+
+      <!-- Milestone 4 -->
+      <div style="display: flex; gap: 14px; align-items: flex-start;">
+        <div style="width: 28px; height: 28px; border-radius: 50%; background: var(--success-light); color: var(--success); display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-weight: bold; font-size: 12px;">
+          ✓
+        </div>
+        <div style="flex: 1;">
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <strong style="font-size: 14px; color: var(--text-primary);">Milestone 04: Adaptive Cross-Modal Feature Fusion</strong>
+            <span class="metric-pill green">Completed</span>
+          </div>
+          <p style="font-size: 12.5px; color: var(--text-muted); margin-top: 2px;">
+            Controlled paired synthetic multimodal dataset (N=600 subjects), bidirectional cross-modal co-attention, dynamic softmax modality gating (w_eeg, w_mri), and 5-model ablation study.
+          </p>
+        </div>
+      </div>
+
+      <!-- Milestone 5 -->
+      <div style="display: flex; gap: 14px; align-items: flex-start;">
+        <div style="width: 28px; height: 28px; border-radius: 50%; background: var(--success-light); color: var(--success); display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-weight: bold; font-size: 12px;">
+          ✓
+        </div>
+        <div style="flex: 1;">
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <strong style="font-size: 14px; color: var(--text-primary);">Milestone 05: Evaluation, Benchmarking & Interactive Inference Dashboard</strong>
+            <span class="metric-pill green">Completed</span>
+          </div>
+          <p style="font-size: 12.5px; color: var(--text-muted); margin-top: 2px;">
+            Master 8-model benchmark, 1,000-sample bootstrap 95% confidence bounds, paired McNemar significance testing, noise robustness degradation curves, and real-time CPU inference.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

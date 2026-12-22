@@ -1,0 +1,323 @@
+{% extends "base.html" %}
+
+{% block title %}Overview — NeuroFusion{% endblock %}
+{% block breadcrumb %}Overview Dashboard{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div class="page-title-row">
+    <div>
+      <h1 class="page-title">Research & Pipeline Overview</h1>
+      <p class="page-description">
+        Multimodal Deep Learning framework for EEG signal classification and Brain MRI pattern recognition via adaptive cross-modal feature fusion.
+      </p>
+    </div>
+    <div style="display: flex; gap: 10px;">
+      <a href="/research" class="btn btn-secondary">
+        <i data-lucide="file-text" style="width: 15px; height: 15px;"></i>
+        Methodology
+      </a>
+      <a href="/models" class="btn btn-primary">
+        <i data-lucide="layers" style="width: 15px; height: 15px;"></i>
+        Model Lab
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- Scientific Disclaimer Banner -->
+<div class="notice-banner notice-amber">
+  <div class="notice-icon">
+    <i data-lucide="alert-circle" style="width: 20px; height: 20px;"></i>
+  </div>
+  <div class="notice-content">
+    <strong>Scientific & Development Notice:</strong> All data modalities in this environment are synthetically generated development benchmarks engineered for deep neural network prototyping, gradient dynamics analysis, and feature fusion architecture design. They do not represent human clinical recordings or hospital MRI scans and must not be used for medical diagnosis.
+  </div>
+</div>
+
+<!-- High-Level Metrics Grid -->
+<div class="metrics-grid">
+  <!-- EEG Modality Metric -->
+  <div class="metric-card">
+    <div class="metric-header">
+      <span class="metric-label">EEG Signal Trials</span>
+      <div class="metric-icon-wrap blue">
+        <i data-lucide="activity" style="width: 16px; height: 16px;"></i>
+      </div>
+    </div>
+    <div class="metric-value">720</div>
+    <div class="metric-footer">
+      <span class="metric-pill blue">4 Channels</span>
+      <span>512 pts @ 128 Hz (4.0s)</span>
+    </div>
+  </div>
+
+  <!-- MRI Modality Metric -->
+  <div class="metric-card">
+    <div class="metric-header">
+      <span class="metric-label">Brain MRI Images</span>
+      <div class="metric-icon-wrap violet">
+        <i data-lucide="image" style="width: 16px; height: 16px;"></i>
+      </div>
+    </div>
+    <div class="metric-value">800</div>
+    <div class="metric-footer">
+      <span class="metric-pill violet">128 × 128</span>
+      <span>1-Channel Grayscale ('L')</span>
+    </div>
+  </div>
+
+  <!-- Modality Balance Metric -->
+  <div class="metric-card">
+    <div class="metric-header">
+      <span class="metric-label">Class Stratification</span>
+      <div class="metric-icon-wrap green">
+        <i data-lucide="check-circle" style="width: 16px; height: 16px;"></i>
+      </div>
+    </div>
+    <div class="metric-value">100%</div>
+    <div class="metric-footer">
+      <span class="metric-pill green">Zero Skew</span>
+      <span>Equally distributed targets</span>
+    </div>
+  </div>
+
+  <!-- Pipeline Health Metric -->
+  <div class="metric-card">
+    <div class="metric-header">
+      <span class="metric-label">Validation Audit</span>
+      <div class="metric-icon-wrap indigo">
+        <i data-lucide="shield-check" style="width: 16px; height: 16px;"></i>
+      </div>
+    </div>
+    <div class="metric-value">Verified</div>
+    <div class="metric-footer">
+      <span class="metric-pill green">0 NaNs / 0 Infs</span>
+      <span>100% Integrity</span>
+    </div>
+  </div>
+</div>
+
+<!-- Charts and Modality Summaries -->
+<div class="grid-2">
+  <!-- EEG Class Distribution Chart -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-title-group">
+        <h3 class="card-title">
+          <i data-lucide="pie-chart" style="width: 16px; height: 16px; color: var(--eeg-color);"></i>
+          EEG Class Partitioning
+        </h3>
+        <span class="card-subtitle">3 Simulated Temporal Categories (240 samples each)</span>
+      </div>
+      <a href="/eeg" class="btn btn-secondary btn-sm">Inspect Signals</a>
+    </div>
+    <div class="card-body">
+      <div class="chart-container-sm">
+        <canvas id="eegDonutChart"></canvas>
+      </div>
+      <div style="display: flex; justify-content: space-around; margin-top: 14px; font-size: 12px; color: var(--text-muted); text-align: center;">
+        <div>
+          <strong style="color: var(--text-primary); display: block; font-size: 14px;">240</strong>
+          Normal (33.3%)
+        </div>
+        <div>
+          <strong style="color: var(--text-primary); display: block; font-size: 14px;">240</strong>
+          Seizure-like (33.3%)
+        </div>
+        <div>
+          <strong style="color: var(--text-primary); display: block; font-size: 14px;">240</strong>
+          Artifact-like (33.3%)
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MRI Class Distribution Chart -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-title-group">
+        <h3 class="card-title">
+          <i data-lucide="pie-chart" style="width: 16px; height: 16px; color: var(--mri-color);"></i>
+          Brain MRI Class Partitioning
+        </h3>
+        <span class="card-subtitle">4 Synthetic Pathology Categories (200 images each)</span>
+      </div>
+      <a href="/mri" class="btn btn-secondary btn-sm">Browse Gallery</a>
+    </div>
+    <div class="card-body">
+      <div class="chart-container-sm">
+        <canvas id="mriDonutChart"></canvas>
+      </div>
+      <div style="display: flex; justify-content: space-around; margin-top: 14px; font-size: 12px; color: var(--text-muted); text-align: center;">
+        <div>
+          <strong style="color: var(--text-primary); display: block; font-size: 14px;">200</strong>
+          Normal
+        </div>
+        <div>
+          <strong style="color: var(--text-primary); display: block; font-size: 14px;">200</strong>
+          Glioma-like
+        </div>
+        <div>
+          <strong style="color: var(--text-primary); display: block; font-size: 14px;">200</strong>
+          Meningioma
+        </div>
+        <div>
+          <strong style="color: var(--text-primary); display: block; font-size: 14px;">200</strong>
+          Pituitary
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Architecture & Quick Navigation -->
+<div class="grid-2-1">
+  <!-- System Architecture Flow -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-title-group">
+        <h3 class="card-title">
+          <i data-lucide="git-merge" style="width: 16px; height: 16px; color: var(--primary);"></i>
+          NeuroFusion Dual-Branch Neural Architecture
+        </h3>
+        <span class="card-subtitle">Asynchronous feature extraction with adaptive bottleneck fusion</span>
+      </div>
+    </div>
+    <div class="card-body">
+      <div style="background-color: #f8fafc; border: 1px solid var(--border-default); border-radius: var(--radius-md); padding: 18px;">
+        <div style="display: grid; grid-template-columns: 1fr auto 1fr; gap: 12px; align-items: center; text-align: center;">
+          <!-- Branch 1 -->
+          <div style="background: white; border: 1px solid var(--eeg-border); border-radius: var(--radius-md); padding: 14px; box-shadow: var(--shadow-xs);">
+            <div style="font-size: 11px; font-weight: 700; color: var(--eeg-color); text-transform: uppercase;">Modality A</div>
+            <div style="font-size: 13.5px; font-weight: 600; margin: 4px 0;">4-Channel EEG (1D)</div>
+            <div style="font-size: 11.5px; font-family: var(--font-mono); color: var(--text-muted);">(720, 4, 512)</div>
+            <div style="margin-top: 8px; font-size: 11px; background: var(--eeg-light); color: var(--eeg-color); padding: 3px 6px; border-radius: var(--radius-sm); font-weight: 600;">
+              1D-CNN + BiLSTM Backbone
+            </div>
+          </div>
+
+          <div style="color: var(--text-muted); font-size: 18px; font-weight: bold;">+</div>
+
+          <!-- Branch 2 -->
+          <div style="background: white; border: 1px solid var(--mri-border); border-radius: var(--radius-md); padding: 14px; box-shadow: var(--shadow-xs);">
+            <div style="font-size: 11px; font-weight: 700; color: var(--mri-color); text-transform: uppercase;">Modality B</div>
+            <div style="font-size: 13.5px; font-weight: 600; margin: 4px 0;">Brain MRI (2D)</div>
+            <div style="font-size: 11.5px; font-family: var(--font-mono); color: var(--text-muted);">(800, 1, 128, 128)</div>
+            <div style="margin-top: 8px; font-size: 11px; background: var(--mri-light); color: var(--mri-color); padding: 3px 6px; border-radius: var(--radius-sm); font-weight: 600;">
+              2D-CNN Vision Backbone
+            </div>
+          </div>
+        </div>
+
+        <!-- Center arrow down -->
+        <div style="text-align: center; margin: 12px 0; color: var(--text-muted);">
+          <i data-lucide="arrow-down" style="width: 20px; height: 20px; margin: 0 auto; display: block;"></i>
+        </div>
+
+        <!-- Fusion Block -->
+        <div style="background: white; border: 1.5px dashed var(--primary); border-radius: var(--radius-md); padding: 14px; text-align: center;">
+          <div style="font-size: 11px; font-weight: 700; color: var(--primary); text-transform: uppercase;">Shared Convergence Engine</div>
+          <div style="font-size: 14px; font-weight: 700; color: var(--text-primary); margin: 3px 0;">
+            Adaptive Cross-Modal Attention & Feature Gating
+          </div>
+          <div style="font-size: 11.5px; color: var(--text-muted); font-family: var(--font-mono);">
+            z_fused = G(f_eeg, f_mri) &bull; Output Projection
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dataset Validation Summary Card -->
+  <div class="card">
+    <div class="card-header">
+      <h3 class="card-title">
+        <i data-lucide="clipboard-check" style="width: 16px; height: 16px; color: var(--success);"></i>
+        Validation Audit
+      </h3>
+    </div>
+    <div class="card-body">
+      <ul style="list-style: none; display: flex; flex-direction: column; gap: 12px; font-size: 13px;">
+        <li style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-subtle); padding-bottom: 8px;">
+          <span style="color: var(--text-muted);">EEG Signal Shape</span>
+          <span style="font-family: var(--font-mono); font-weight: 600;">(720, 4, 512)</span>
+        </li>
+        <li style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-subtle); padding-bottom: 8px;">
+          <span style="color: var(--text-muted);">EEG Sampling Rate</span>
+          <span style="font-weight: 600;">128 Hz (4.0s)</span>
+        </li>
+        <li style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-subtle); padding-bottom: 8px;">
+          <span style="color: var(--text-muted);">MRI Image Count</span>
+          <span style="font-family: var(--font-mono); font-weight: 600;">800 files</span>
+        </li>
+        <li style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-subtle); padding-bottom: 8px;">
+          <span style="color: var(--text-muted);">MRI Spatial Dim</span>
+          <span style="font-family: var(--font-mono); font-weight: 600;">128 × 128 × 1</span>
+        </li>
+        <li style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-subtle); padding-bottom: 8px;">
+          <span style="color: var(--text-muted);">Corrupted Files</span>
+          <span class="metric-pill green">0 Detected</span>
+        </li>
+        <li style="display: flex; justify-content: space-between; align-items: center;">
+          <span style="color: var(--text-muted);">Audit Status</span>
+          <span class="metric-pill green">100% PASSED</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- Quick Navigation Cards -->
+<div class="card">
+  <div class="card-header">
+    <h3 class="card-title">
+      <i data-lucide="compass" style="width: 16px; height: 16px; color: var(--primary);"></i>
+      Explore Research Modules
+    </h3>
+  </div>
+  <div class="card-body">
+    <div class="quick-nav-grid">
+      <a href="/eeg" class="quick-nav-card">
+        <div class="quick-nav-icon" style="background: var(--eeg-light); color: var(--eeg-color);">
+          <i data-lucide="activity"></i>
+        </div>
+        <div class="quick-nav-content">
+          <h4>EEG Signal Analysis</h4>
+          <p>Interactive 4-channel viewer, FFT spectra, and PSD Welch analysis.</p>
+        </div>
+      </a>
+
+      <a href="/mri" class="quick-nav-card">
+        <div class="quick-nav-icon" style="background: var(--mri-light); color: var(--mri-color);">
+          <i data-lucide="image"></i>
+        </div>
+        <div class="quick-nav-content">
+          <h4>Brain MRI Analysis</h4>
+          <p>800 synthetic image gallery, pixel intensities, and synthesis diffs.</p>
+        </div>
+      </a>
+
+      <a href="/models" class="quick-nav-card">
+        <div class="quick-nav-icon" style="background: #fffbeb; color: #b45309;">
+          <i data-lucide="cpu"></i>
+        </div>
+        <div class="quick-nav-content">
+          <h4>Model Laboratory</h4>
+          <p>Upcoming 1D-CNN, BiLSTM, 2D-CNN, and Adaptive Fusion designs.</p>
+        </div>
+      </a>
+
+      <a href="/research" class="quick-nav-card">
+        <div class="quick-nav-icon" style="background: var(--primary-light); color: var(--primary);">
+          <i data-lucide="book-open"></i>
+        </div>
+        <div class="quick-nav-content">
+          <h4>Research & Docs</h4>
+          <p>Project roadmap, mathematical formulation, and academic guidelines.</p>
+        </div>
+      </a>
+    </div>
+  </div>
+</div>
+{% endblock %}
