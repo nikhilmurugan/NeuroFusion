@@ -19,51 +19,31 @@ It incorporates an interactive research dashboard, real-time neural inference, e
 
 ## System Architecture
 
-NeuroFusion integrates temporal EEG representations and spatial MRI-like image features through a dual-branch deep learning architecture, adaptive cross-modal attention, and dynamic modality gating.
+NeuroFusion integrates temporal EEG signals and spatial MRI-like image representations through a dual-branch neural architecture with adaptive cross-modal feature fusion.
 
 ```mermaid
-flowchart TD
-    A["NeuroFusion Multimodal Input"] --> B["4-Channel EEG Signals"]
-    A --> C["Brain MRI-like Images"]
+flowchart LR
+    A["EEG Signals"] --> C["1D CNN + BiLSTM"]
+    B["MRI-like Images"] --> D["2D CNN"]
 
-    B --> D["Signal Preprocessing"]
-    C --> E["Image Preprocessing"]
+    C --> E["Adaptive Fusion<br/>Cross-Attention + Gating"]
+    D --> E
 
-    D --> F["1D CNN + BiLSTM"]
-    E --> G["4-Stage 2D CNN"]
-
-    F --> H["Temporal Feature Embedding"]
-    G --> I["Spatial Feature Embedding"]
-
-    H --> J["Cross-Modal Co-Attention"]
-    I --> J
-
-    J --> K["Adaptive Softmax Gating"]
-    K --> L["Multimodal Feature Fusion"]
-    L --> M["Neural Classification Head"]
-    M --> N["Synthetic Pattern Prediction"]
-
-    N --> O["NeuroFusion Intelligence Dashboard"]
-
-    O --> P["Live Inference"]
-    O --> Q["Explainable AI"]
-    O --> R["Statistical Benchmarking"]
-    O --> S["Robustness Analysis"]
+    E --> F["Classification"]
+    F --> G["NeuroFusion<br/>Dashboard"]
 
     classDef input fill:#DBEAFE,stroke:#2563EB,color:#1E3A8A
-    classDef processing fill:#E0F2FE,stroke:#0284C7,color:#0C4A6E
     classDef model fill:#EDE9FE,stroke:#7C3AED,color:#4C1D95
     classDef fusion fill:#FCE7F3,stroke:#DB2777,color:#831843
     classDef output fill:#DCFCE7,stroke:#16A34A,color:#14532D
 
-    class A,B,C input
-    class D,E,H,I processing
-    class F,G,M model
-    class J,K,L fusion
-    class N,O,P,Q,R,S output
+    class A,B input
+    class C,D model
+    class E fusion
+    class F,G output
 ```
 
-The adaptive fusion mechanism dynamically integrates modality-specific representations, enabling controlled investigation of multimodal classification, feature importance, and robustness under degraded or missing inputs.
+The framework combines temporal feature extraction, spatial learning, cross-modal attention, and dynamic modality weighting to support synthetic pattern classification, explainable AI, and statistical benchmarking.
 
 ## Key Features
 
