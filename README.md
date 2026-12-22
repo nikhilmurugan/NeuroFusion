@@ -44,29 +44,29 @@ NeuroFusion follows a modular dual-branch architecture:
 
 ### Research & Pipeline Overview
 
-![NeuroFusion Dashboard](screenshots/01_overview_dashboard.webp)
+![NeuroFusion Dashboard](screenshots/01_overview_dashboard.webp.png)
 
 ### EEG Signal Intelligence
 
 | Waveform Analysis | Frequency Analysis |
 | :---: | :---: |
-| ![EEG Waveforms](screenshots/02_eeg_waveform_analysis.webp) | ![Frequency Analysis](screenshots/03_eeg_frequency_analysis.webp) |
+| ![EEG Waveforms](screenshots/02_eeg_waveform_analysis.webp.png) | ![Frequency Analysis](screenshots/03_eeg_frequency_analysis.webp.png) |
 
 ### Deep Learning & Model Intelligence
 
 | MRI Classification | Neural Architecture Laboratory |
 | :---: | :---: |
-| ![MRI Classification](screenshots/05_mri_classification.webp) | ![Model Laboratory](screenshots/06_deep_learning_models.webp) |
+| ![MRI Classification](screenshots/05_mri_classification.webp.png) | ![Model Laboratory](screenshots/06_deep_learning_models.webp.png) |
 
 ### Multimodal Research & Evaluation
 
 | Adaptive Feature Fusion | Robustness Testing |
 | :---: | :---: |
-| ![Adaptive Fusion](screenshots/07_multimodal_adaptive_fusion.webp) | ![Robustness Testing](screenshots/08_robustness_stress_testing.webp) |
+| ![Adaptive Fusion](screenshots/07_multimodal_adaptive_fusion.webp.png) | ![Robustness Testing](screenshots/08_robustness_stress_testing.webp.png) |
 
 | Statistical Benchmarking | Research Documentation |
 | :---: | :---: |
-| ![Benchmarking](screenshots/09_benchmarking_statistics.webp) | ![Research Documentation](screenshots/10_research_documentation.webp) |
+| ![Benchmarking](screenshots/09_benchmarking_statistics.webp.png) | ![Research Documentation](screenshots/10_research_documentation.webp.png) |
 
 ## Dataset Specifications
 
@@ -171,10 +171,6 @@ The framework is intended exclusively for educational, experimental, and researc
 ## Author
 
 **Nikhil Murugan D P**
-
-Software Engineering · Artificial Intelligence · Deep Learning
-
-[GitHub](https://github.com/nikhilmurugan) · [Portfolio](https://portfolio-nikhil-two.vercel.app/)
 
 ## License
 
