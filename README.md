@@ -19,13 +19,51 @@ It incorporates an interactive research dashboard, real-time neural inference, e
 
 ## System Architecture
 
-NeuroFusion follows a modular dual-branch architecture:
+NeuroFusion integrates temporal EEG representations and spatial MRI-like image features through a dual-branch deep learning architecture, adaptive cross-modal attention, and dynamic modality gating.
 
-- **EEG Processing Branch:** A hybrid 1D-CNN and Bidirectional LSTM network extracts temporal, spectral, and sequential representations from four-channel EEG signals.
-- **MRI Processing Branch:** A four-stage 2D Convolutional Neural Network extracts hierarchical spatial features from grayscale MRI-like images.
-- **Adaptive Feature Fusion:** Bidirectional cross-modal co-attention and dynamic softmax gating integrate modality-specific representations.
-- **Classification Layer:** Fully connected neural layers perform synthetic pattern classification using the fused representations.
-- **Intelligence & Visualization Layer:** A Flask-based dashboard provides live inference, model interpretability, experimental analytics, and comparative benchmarking.
+```mermaid
+flowchart TD
+    A["NeuroFusion Multimodal Input"] --> B["4-Channel EEG Signals"]
+    A --> C["Brain MRI-like Images"]
+
+    B --> D["Signal Preprocessing"]
+    C --> E["Image Preprocessing"]
+
+    D --> F["1D CNN + BiLSTM"]
+    E --> G["4-Stage 2D CNN"]
+
+    F --> H["Temporal Feature Embedding"]
+    G --> I["Spatial Feature Embedding"]
+
+    H --> J["Cross-Modal Co-Attention"]
+    I --> J
+
+    J --> K["Adaptive Softmax Gating"]
+    K --> L["Multimodal Feature Fusion"]
+    L --> M["Neural Classification Head"]
+    M --> N["Synthetic Pattern Prediction"]
+
+    N --> O["NeuroFusion Intelligence Dashboard"]
+
+    O --> P["Live Inference"]
+    O --> Q["Explainable AI"]
+    O --> R["Statistical Benchmarking"]
+    O --> S["Robustness Analysis"]
+
+    classDef input fill:#DBEAFE,stroke:#2563EB,color:#1E3A8A
+    classDef processing fill:#E0F2FE,stroke:#0284C7,color:#0C4A6E
+    classDef model fill:#EDE9FE,stroke:#7C3AED,color:#4C1D95
+    classDef fusion fill:#FCE7F3,stroke:#DB2777,color:#831843
+    classDef output fill:#DCFCE7,stroke:#16A34A,color:#14532D
+
+    class A,B,C input
+    class D,E,H,I processing
+    class F,G,M model
+    class J,K,L fusion
+    class N,O,P,Q,R,S output
+```
+
+The adaptive fusion mechanism dynamically integrates modality-specific representations, enabling controlled investigation of multimodal classification, feature importance, and robustness under degraded or missing inputs.
 
 ## Key Features
 
@@ -42,31 +80,25 @@ NeuroFusion follows a modular dual-branch architecture:
 
 ## Application Preview
 
-### Research & Pipeline Overview
-
-![NeuroFusion Dashboard](screenshots/01_overview_dashboard.webp.png)
-
-### EEG Signal Intelligence
-
-| Waveform Analysis | Frequency Analysis |
+| EEG Waveform Analysis | EEG Frequency Intelligence |
 | :---: | :---: |
 | ![EEG Waveforms](screenshots/02_eeg_waveform_analysis.webp.png) | ![Frequency Analysis](screenshots/03_eeg_frequency_analysis.webp.png) |
+| Interactive multichannel signal visualization | FFT and power spectral density analysis |
 
-### Deep Learning & Model Intelligence
-
-| MRI Classification | Neural Architecture Laboratory |
+| Brain MRI Classification | Deep Learning Model Laboratory |
 | :---: | :---: |
 | ![MRI Classification](screenshots/05_mri_classification.webp.png) | ![Model Laboratory](screenshots/06_deep_learning_models.webp.png) |
+| Image classification and Grad-CAM attribution | Neural architecture and performance exploration |
 
-### Multimodal Research & Evaluation
-
-| Adaptive Feature Fusion | Robustness Testing |
+| Adaptive Multimodal Fusion | Robustness & Stress Testing |
 | :---: | :---: |
 | ![Adaptive Fusion](screenshots/07_multimodal_adaptive_fusion.webp.png) | ![Robustness Testing](screenshots/08_robustness_stress_testing.webp.png) |
+| Cross-modal attention and dynamic gating | Noise sensitivity and missing-modality evaluation |
 
-| Statistical Benchmarking | Research Documentation |
+| Statistical Benchmarking | Research Intelligence |
 | :---: | :---: |
 | ![Benchmarking](screenshots/09_benchmarking_statistics.webp.png) | ![Research Documentation](screenshots/10_research_documentation.webp.png) |
+| Comparative evaluation of eight neural models | Experimental methodology and scientific validation |
 
 ## Dataset Specifications
 
